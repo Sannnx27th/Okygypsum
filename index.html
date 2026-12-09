@@ -126,6 +126,26 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
+  <!-- App Loading / Splash Screen (Hanya Ikon Logo) -->
+  <div id="app-splash-screen" class="fixed inset-0 z-[100] bg-white flex items-center justify-center transition-opacity duration-300">
+    <div class="w-24 h-28 rounded-3xl bg-white p-2 flex items-center justify-center shadow-sm border border-slate-100 animate-pulse">
+      <svg viewBox="0 0 220 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="110,6 8,66 212,66" fill="#4f8cc9"></polygon>
+        <rect x="14" y="72" width="54" height="14" fill="#ef0000"></rect>
+        <rect x="22" y="90" width="38" height="106" fill="#4f8cc9"></rect>
+        <rect x="14" y="200" width="54" height="12" fill="#ef0000"></rect>
+        <rect x="152" y="72" width="54" height="14" fill="#ef0000"></rect>
+        <rect x="160" y="90" width="38" height="106" fill="#4f8cc9"></rect>
+        <rect x="152" y="200" width="54" height="12" fill="#ef0000"></rect>
+        <text x="110" y="132" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="60" fill="#0f172a">O</text>
+        <text x="110" y="184" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="60" fill="#0f172a">Q</text>
+        <text x="110" y="213" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="16" fill="#0f172a">GYPSUM</text>
+        <rect x="8" y="219" width="204" height="34" fill="#ef0000"></rect>
+        <text x="110" y="242" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="#ffffff">Specialist Interior</text>
+      </svg>
+    </div>
+  </div>
+
   <!-- Mobile Top Header -->
   <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md text-slate-900 border-b border-slate-200/80 px-4 py-2.5 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2.5 min-w-0">
@@ -4433,7 +4453,7 @@
 
     function initPWAManifestAndSW() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#ffffff"/><polygon points="256,28 36,152 476,152" fill="#4f8cc9"/><rect x="48" y="164" width="118" height="28" fill="#ef0000"/><rect x="66" y="200" width="82" height="206" fill="#4f8cc9"/><rect x="48" y="414" width="118" height="24" fill="#ef0000"/><rect x="346" y="164" width="118" height="28" fill="#ef0000"/><rect x="364" y="200" width="82" height="206" fill="#4f8cc9"/><rect x="346" y="414" width="118" height="24" fill="#ef0000"/><text x="256" y="275" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="118" fill="#0f172a">O</text><text x="256" y="378" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="118" fill="#0f172a">Q</text><rect x="36" y="446" width="440" height="44" rx="10" fill="#ef0000"/><text x="256" y="476" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="28" fill="#ffffff">OKY GYPSUM</text></svg>`;
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#ffffff"/><polygon points="256,36 44,164 468,164" fill="#4f8cc9"/><rect x="56" y="176" width="114" height="28" fill="#ef0000"/><rect x="74" y="214" width="78" height="218" fill="#4f8cc9"/><rect x="56" y="442" width="114" height="26" fill="#ef0000"/><rect x="342" y="176" width="114" height="28" fill="#ef0000"/><rect x="360" y="214" width="78" height="218" fill="#4f8cc9"/><rect x="342" y="442" width="114" height="26" fill="#ef0000"/><text x="256" y="295" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="126" fill="#0f172a">O</text><text x="256" y="412" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="126" fill="#0f172a">Q</text></svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
 
         const manifest = {
@@ -4444,7 +4464,7 @@
           scope: './',
           display: 'standalone',
           orientation: 'any',
-          background_color: '#f8fafc',
+          background_color: '#ffffff',
           theme_color: '#0f172a',
           icons: [
             { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
@@ -4631,6 +4651,14 @@
       if (savedFinSub) financeSubView = savedFinSub;
       if (savedRepSub) reportsSubView = savedRepSub;
       switchTab(savedTab);
+
+      const splash = document.getElementById('app-splash-screen');
+      if (splash) {
+        setTimeout(() => {
+          splash.style.opacity = '0';
+          setTimeout(() => splash.remove(), 300);
+        }, 250);
+      }
 
       initCloudSync();
     });
