@@ -1292,7 +1292,7 @@
         <button type="button" onclick="closeModal('sync-modal')" class="text-slate-400 hover:text-white p-1">✕</button>
       </div>
       <div class="p-5 space-y-4 overflow-y-auto text-xs">
-        <div id="modal-sync-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-medium"></div>
+        <div id="modal-sync-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-medium leading-relaxed"></div>
 
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="flex items-center justify-between">
@@ -1305,6 +1305,9 @@
             <button type="button" onclick="copyStoreCode()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">Salin</button>
             <button type="button" onclick="applyStoreCode()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">Hubungkan</button>
           </div>
+          <button type="button" onclick="copyShareableSyncLink()" class="w-full py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold flex items-center justify-center gap-1.5 transition-colors">
+            <span>Salin Link Sinkronisasi Otomatis (Kirim ke HP Lain)</span>
+          </button>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
@@ -1316,16 +1319,23 @@
           </button>
         </div>
 
-        <details class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+        <details id="custom-fb-details" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
           <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between">
-            <span>Konfigurasi Firebase Kustom (Opsional)</span>
-            <span id="custom-fb-badge" class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">Bawaan</span>
+            <span>Pengaturan Server Firebase (Wajib jika Offline di Luar Preview)</span>
+            <span id="custom-fb-badge" class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">Belum Diisi</span>
           </summary>
-          <div class="mt-3 space-y-2">
-            <textarea id="firebase-config-input" rows="4" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="w-full p-2.5 rounded-xl border border-slate-300 font-mono text-[11px]"></textarea>
+          <div class="mt-3 space-y-2.5">
+            <div class="p-2.5 rounded-lg bg-amber-50/90 border border-amber-200 text-[11px] text-amber-900 space-y-1 leading-relaxed">
+              <div class="font-bold">Cara Menghubungkan Cloud Gratis (1x Pengaturan):</div>
+              <div>1. Buka <strong>console.firebase.google.com</strong> → Buat Project gratis.</div>
+              <div>2. Aktifkan <strong>Authentication → Sign-in method → Anonymous</strong>.</div>
+              <div>3. Aktifkan <strong>Firestore Database → Create database (Test mode)</strong>.</div>
+              <div>4. Buka <strong>Project Settings → Your apps (Web)</strong>, lalu salin &amp; tempel kode <code>firebaseConfig</code> di bawah:</div>
+            </div>
+            <textarea id="firebase-config-input" rows="5" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "..." };' class="w-full p-2.5 rounded-xl border border-slate-300 font-mono text-[11px] bg-white"></textarea>
             <div class="flex justify-end gap-2">
-              <button type="button" onclick="clearCustomFirebaseConfig()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 font-semibold">Reset Bawaan</button>
-              <button type="button" onclick="saveCustomFirebaseConfig()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold">Simpan Config</button>
+              <button type="button" onclick="clearCustomFirebaseConfig()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 font-semibold">Hapus Config</button>
+              <button type="button" onclick="saveCustomFirebaseConfig()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold">Simpan &amp; Hubungkan</button>
             </div>
           </div>
         </details>
@@ -2844,6 +2854,29 @@
     let isApplyingRemote = false;
     let hasCompletedInitialCloudSync = false;
 
+    function importSyncConfigFromUrl() {
+      try {
+        const hash = window.location.hash || '';
+        const searchParams = new URLSearchParams(window.location.search || '');
+        let encoded = searchParams.get('sync');
+        if (!encoded && hash.includes('sync=')) {
+          const match = hash.match(/sync=([^&]+)/);
+          if (match) encoded = decodeURIComponent(match[1]);
+        }
+        if (!encoded) return;
+
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+        if (decoded.storeCode) {
+          localStorage.setItem(STORE_CODE_KEY, String(decoded.storeCode).trim());
+        }
+        if (decoded.fbConfig && decoded.fbConfig.apiKey && decoded.fbConfig.projectId) {
+          localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(decoded.fbConfig));
+        }
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        showToast('Pengaturan Cloud Sync berhasil dimuat dari tautan!', 'info');
+      } catch (e) {}
+    }
+
     function getStoreCode() {
       try {
         return localStorage.getItem(STORE_CODE_KEY) || 'oky-gypsum-utama';
@@ -2855,7 +2888,9 @@
     function getActiveFirebaseConfig() {
       try {
         if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          return JSON.parse(__firebase_config);
+          return typeof __firebase_config === 'string'
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
         }
       } catch (e) {}
       try {
@@ -2911,26 +2946,61 @@
           sidebarLabel.textContent = 'Menghubungkan';
           sidebarLabel.className = 'text-[11px] font-bold text-amber-400';
         }
+        if (modalStatus) {
+          modalStatus.textContent = 'Menghubungkan...';
+          modalStatus.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]';
+        }
+      }
+    }
+
+    function refreshFirebaseConfigBadge() {
+      const customBadge = document.getElementById('custom-fb-badge');
+      const detailsEl = document.getElementById('custom-fb-details');
+      const inputEl = document.getElementById('firebase-config-input');
+      const hasBuiltIn = typeof __firebase_config !== 'undefined' && Boolean(__firebase_config);
+      let customRaw = null;
+      try {
+        customRaw = localStorage.getItem(CUSTOM_FB_KEY);
+      } catch (e) {}
+
+      if (customBadge) {
+        if (customRaw) {
+          customBadge.textContent = 'Config Kustom Aktif';
+          customBadge.className = 'px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold';
+          if (inputEl && !inputEl.value.trim()) {
+            try {
+              inputEl.value = JSON.stringify(JSON.parse(customRaw), null, 2);
+            } catch (e) {}
+          }
+        } else if (hasBuiltIn) {
+          customBadge.textContent = 'Server Bawaan';
+          customBadge.className = 'px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold';
+        } else {
+          customBadge.textContent = 'Belum Diisi';
+          customBadge.className = 'px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold';
+          if (detailsEl) detailsEl.open = true;
+        }
       }
     }
 
     async function initCloudSync() {
       const storeInput = document.getElementById('sync-store-code-input');
       if (storeInput) storeInput.value = getStoreCode();
+      refreshFirebaseConfigBadge();
 
-      const customBadge = document.getElementById('custom-fb-badge');
-      try {
-        if (localStorage.getItem(CUSTOM_FB_KEY) && customBadge) {
-          customBadge.textContent = 'Kustom Aktif';
-          customBadge.className = 'px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold';
-        }
-      } catch (e) {}
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        updateSyncStatusUI('error', 'Perangkat sedang tidak terhubung ke internet (Offline). Data disimpan sementara di perangkat.');
+        return;
+      }
 
       try {
         updateSyncStatusUI('connecting');
         const cfg = getActiveFirebaseConfig();
         if (!cfg || !cfg.apiKey) {
-          updateSyncStatusUI('error', 'Konfigurasi Firebase belum tersedia.');
+          updateSyncStatusUI(
+            'error',
+            'Konfigurasi Firebase belum diisi pada perangkat ini. Tempel kode firebaseConfig pada bagian Pengaturan Server Firebase di bawah agar dapat terhubung ke Cloud.'
+          );
           return;
         }
 
@@ -2943,8 +3013,13 @@
         fbDb = getFirestore(fbApp);
 
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
-          fbUser = cred.user;
+          try {
+            const cred = await signInWithCustomToken(fbAuth, __initial_auth_token);
+            fbUser = cred.user;
+          } catch (tokenErr) {
+            const cred = await signInAnonymously(fbAuth);
+            fbUser = cred.user;
+          }
         } else {
           const cred = await signInAnonymously(fbAuth);
           fbUser = cred.user;
@@ -2953,9 +3028,24 @@
         if (!fbUser) return;
         subscribeStoreDoc();
       } catch (err) {
-        updateSyncStatusUI('error', `Sinkronisasi cloud tertunda (${err?.message || 'Offline'}). Data tetap aman tersimpan di perangkat.`);
+        const code = err?.code || '';
+        let hint = err?.message || 'Koneksi gagal';
+        if (code.includes('admin-restricted-operation') || code.includes('operation-not-allowed')) {
+          hint = 'Login Anonymous belum diaktifkan di Firebase Console (Authentication → Sign-in method → aktifkan Anonymous).';
+        } else if (code.includes('invalid-api-key')) {
+          hint = 'API Key Firebase tidak valid. Periksa kembali kode firebaseConfig yang ditempel.';
+        }
+        updateSyncStatusUI('error', `Cloud Sync Offline: ${hint}`);
       }
     }
+
+    window.addEventListener('online', () => {
+      initCloudSync();
+    });
+
+    window.addEventListener('offline', () => {
+      updateSyncStatusUI('error', 'Koneksi internet terputus. Aplikasi berjalan dalam mode lokal hingga internet kembali aktif.');
+    });
 
     function getStoreDocRef() {
       const appId = typeof __app_id !== 'undefined' ? __app_id : 'oky-gypsum-pos';
@@ -3005,7 +3095,6 @@
             refreshAllViews();
             isApplyingRemote = false;
 
-            // Notifikasi real-time jika update berasal dari perangkat lain setelah sinkronisasi awal
             if (hasCompletedInitialCloudSync && isFromOtherDevice) {
               if (newlyArrivedSales.length > 0) {
                 let anyRegistered = false;
@@ -3058,7 +3147,10 @@
           hasCompletedInitialCloudSync = true;
         },
         (err) => {
-          updateSyncStatusUI('error', `Gagal mendengarkan perubahan cloud: ${err?.message || 'Permission / Offline'}`);
+          const msg = err?.code === 'permission-denied'
+            ? 'Akses Firestore ditolak (Permission Denied). Pastikan Rules Firestore mengizinkan baca/tulis.'
+            : (err?.message || 'Permission / Offline');
+          updateSyncStatusUI('error', `Gagal sinkronisasi cloud: ${msg}`);
         }
       );
     }
@@ -3074,12 +3166,18 @@
           lastEvent: eventMeta || null,
           payload: JSON.stringify(appState)
         });
-      } catch (e) {}
+      } catch (err) {
+        const msg = err?.code === 'permission-denied'
+          ? 'Gagal mengirim data: Rules Firestore menolak penulisan data.'
+          : (err?.message || 'Gagal kirim ke cloud');
+        updateSyncStatusUI('error', msg);
+      }
     }
 
     function openSyncModal() {
       const storeInput = document.getElementById('sync-store-code-input');
       if (storeInput) storeInput.value = getStoreCode();
+      refreshFirebaseConfigBadge();
       openModal('sync-modal');
     }
 
@@ -3092,8 +3190,12 @@
       try {
         localStorage.setItem(STORE_CODE_KEY, val);
       } catch (e) {}
-      subscribeStoreDoc();
-      showToast(`Terhubung ke Kode Toko: ${val}`);
+      if (!fbDb || !fbUser) {
+        initCloudSync();
+      } else {
+        subscribeStoreDoc();
+      }
+      showToast(`Kode Toko diset ke: ${val}`);
     }
 
     function copyStoreCode() {
@@ -3104,9 +3206,32 @@
       showToast('Kode toko disalin ke clipboard.');
     }
 
+    function copyShareableSyncLink() {
+      const cfg = getActiveFirebaseConfig();
+      const storeCode = (document.getElementById('sync-store-code-input')?.value || getStoreCode()).trim();
+      if (!cfg || !cfg.apiKey) {
+        showToast('Isi & simpan Pengaturan Server Firebase terlebih dahulu sebelum membuat link.', 'error');
+        const detailsEl = document.getElementById('custom-fb-details');
+        if (detailsEl) detailsEl.open = true;
+        return;
+      }
+      const payload = { storeCode, fbConfig: cfg };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = `${baseUrl}#sync=${encodeURIComponent(encoded)}`;
+
+      const tempInput = document.createElement('input');
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      tempInput.remove();
+      showToast('Link Sinkronisasi Otomatis disalin! Kirim ke HP lain & buka di browser.');
+    }
+
     async function forceCloudPush() {
       if (!fbDb || !fbUser) {
-        showToast('Cloud belum terhubung. Coba hubungkan ulang.', 'error');
+        showToast('Cloud belum terhubung. Periksa pengaturan Firebase.', 'error');
         return;
       }
       appState.updatedAt = Date.now();
@@ -3120,6 +3245,21 @@
       showToast('Mencoba menghubungkan ulang Cloud Sync...', 'info');
     }
 
+    function parseFirebaseConfigSnippet(raw) {
+      const cleanedComments = raw
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/^\s*\/\/.*$/gm, '');
+      const match = cleanedComments.match(/\{[\s\S]*apiKey[\s\S]*?\}/);
+      if (!match) {
+        throw new Error('Objek { apiKey: ... } tidak ditemukan.');
+      }
+      const jsonReady = match[0]
+        .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+        .replace(/'([^']*)'/g, '"$1"')
+        .replace(/,\s*}/g, '}');
+      return JSON.parse(jsonReady);
+    }
+
     async function saveCustomFirebaseConfig() {
       const raw = (document.getElementById('firebase-config-input')?.value || '').trim();
       if (!raw) {
@@ -3127,12 +3267,7 @@
         return;
       }
       try {
-        const jsonLike = raw
-          .replace(/const\s+\w+\s*=\s*/, '')
-          .replace(/;\s*$/, '')
-          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-          .replace(/'/g, '"');
-        const parsed = JSON.parse(jsonLike);
+        const parsed = parseFirebaseConfigSnippet(raw);
         if (!parsed.apiKey || !parsed.projectId) {
           throw new Error('apiKey atau projectId tidak ditemukan');
         }
@@ -3140,8 +3275,12 @@
         for (const a of getApps()) {
           await deleteApp(a);
         }
+        fbApp = null;
+        fbAuth = null;
+        fbDb = null;
+        fbUser = null;
         await initCloudSync();
-        showToast('Konfigurasi Firebase berhasil disimpan & terhubung!');
+        showToast('Konfigurasi Firebase berhasil disimpan & dihubungkan!');
       } catch (err) {
         showToast(`Format firebaseConfig tidak valid: ${err.message}`, 'error');
       }
@@ -3150,11 +3289,17 @@
     async function clearCustomFirebaseConfig() {
       try {
         localStorage.removeItem(CUSTOM_FB_KEY);
+        const inputEl = document.getElementById('firebase-config-input');
+        if (inputEl) inputEl.value = '';
         for (const a of getApps()) {
           await deleteApp(a);
         }
+        fbApp = null;
+        fbAuth = null;
+        fbDb = null;
+        fbUser = null;
         await initCloudSync();
-        showToast('Konfigurasi kustom dihapus, kembali ke bawaan.');
+        showToast('Konfigurasi Firebase kustom dihapus.');
       } catch (e) {}
     }
 
@@ -6033,6 +6178,7 @@
     window.openSyncModal = openSyncModal;
     window.applyStoreCode = applyStoreCode;
     window.copyStoreCode = copyStoreCode;
+    window.copyShareableSyncLink = copyShareableSyncLink;
     window.forceCloudPush = forceCloudPush;
     window.retryCloudSync = retryCloudSync;
     window.saveCustomFirebaseConfig = saveCustomFirebaseConfig;
@@ -6046,6 +6192,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       try {
+        importSyncConfigFromUrl();
         loadState();
         if (appState && Array.isArray(appState.sales)) {
           appState.sales.forEach(s => notifiedEventKeys.add(`SALE-${s.id}`));
