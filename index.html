@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="OKY GYPSUM">
-  <link id="pwa-manifest-link" rel="manifest" href="blob:null/91a05041-345e-46fb-a668-1d04bf9aedb0">
+  <link id="pwa-manifest-link" rel="manifest" href="blob:null/ccc612a7-03c2-4e97-908d-efc4e639b434">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 260'%3E%3Crect width='220' height='260' fill='%23ffffff'/%3E%3Cpolygon points='110,6 8,66 212,66' fill='%234f8cc9'/%3E%3Crect x='14' y='72' width='54' height='14' fill='%23ef0000'/%3E%3Crect x='22' y='90' width='38' height='106' fill='%234f8cc9'/%3E%3Crect x='14' y='200' width='54' height='12' fill='%23ef0000'/%3E%3Crect x='152' y='72' width='54' height='14' fill='%23ef0000'/%3E%3Crect x='160' y='90' width='38' height='106' fill='%234f8cc9'/%3E%3Crect x='152' y='200' width='54' height='12' fill='%23ef0000'/%3E%3Ctext x='110' y='132' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='60' fill='%230f172a'%3EO%3C/text%3E%3Ctext x='110' y='184' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='60' fill='%230f172a'%3EQ%3C/text%3E%3Ctext x='110' y='213' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='16' fill='%230f172a'%3EGYPSUM%3C/text%3E%3Crect x='8' y='219' width='204' height='34' fill='%23ef0000'/%3E%3Ctext x='110' y='242' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='18' fill='%23ffffff'%3ESpecialist Interior%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 260'%3E%3Crect width='220' height='260' fill='%23ffffff'/%3E%3Cpolygon points='110,6 8,66 212,66' fill='%234f8cc9'/%3E%3Crect x='14' y='72' width='54' height='14' fill='%23ef0000'/%3E%3Crect x='22' y='90' width='38' height='106' fill='%234f8cc9'/%3E%3Crect x='14' y='200' width='54' height='12' fill='%23ef0000'/%3E%3Crect x='152' y='72' width='54' height='14' fill='%23ef0000'/%3E%3Crect x='160' y='90' width='38' height='106' fill='%234f8cc9'/%3E%3Crect x='152' y='200' width='54' height='12' fill='%23ef0000'/%3E%3Ctext x='110' y='132' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='60' fill='%230f172a'%3EO%3C/text%3E%3Ctext x='110' y='184' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='60' fill='%230f172a'%3EQ%3C/text%3E%3Ctext x='110' y='213' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='16' fill='%230f172a'%3EGYPSUM%3C/text%3E%3Crect x='8' y='219' width='204' height='34' fill='%23ef0000'/%3E%3Ctext x='110' y='242' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='18' fill='%23ffffff'%3ESpecialist Interior%3C/text%3E%3C/svg%3E">
   <!-- Google Fonts: Inter -->
@@ -103,10 +103,6 @@
     .tab-animate {
       animation: tabFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @page {
-      size: A4 portrait;
-      margin: 10mm;
-    }
     @media print {
       html, body {
         background: #ffffff !important;
@@ -147,6 +143,9 @@
       #invoice-modal-header {
         display: none !important;
       }
+      #inv-struk-tip {
+        display: none !important;
+      }
       #invoice-modal-scroll-wrap {
         padding: 0 !important;
         background: #ffffff !important;
@@ -166,11 +165,29 @@
         border: none !important;
       }
       #invoice-print-area.struk-mode {
-        max-width: 80mm !important;
+        width: var(--struk-width, 80mm) !important;
+        max-width: var(--struk-width, 80mm) !important;
+        margin: 0 !important;
+        padding: 3mm 3.5mm !important;
+        box-sizing: border-box !important;
+      }
+      body.printing-struk #invoice-print-area.struk-mode {
+        width: 100% !important;
+        max-width: var(--struk-width, 80mm) !important;
+        margin: 0 !important;
+        padding: 3mm 3.5mm !important;
+        box-sizing: border-box !important;
       }
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.inset-x-3{left:0.75rem;right:0.75rem}.right-4{right:1rem}.top-4{top:1rem}.-right-1{right:-0.25rem}.-top-1{top:-0.25rem}.bottom-0{bottom:0px}.bottom-\[calc\(4\.35rem\+env\(safe-area-inset-bottom\2c 0px\)\)\]{bottom:calc(4.35rem + env(safe-area-inset-bottom,0px))}.left-0{left:0px}.left-3{left:0.75rem}.right-5{right:1.25rem}.top-0{top:0px}.top-1{top:0.25rem}.top-2\.5{top:0.625rem}.z-\[100\]{z-index:100}.z-\[70\]{z-index:70}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.col-span-1{grid-column:span 1 / span 1}.col-span-2{grid-column:span 2 / span 2}.col-span-3{grid-column:span 3 / span 3}.col-span-6{grid-column:span 6 / span 6}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-28{height:7rem}.h-full{height:100%}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-screen{height:100vh}.h-10{height:2.5rem}.h-7{height:1.75rem}.max-h-48{max-height:12rem}.max-h-52{max-height:13rem}.max-h-60{max-height:15rem}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.max-h-\[94vh\]{max-height:94vh}.max-h-56{max-height:14rem}.min-h-screen{min-height:100vh}.min-h-\[112px\]{min-height:112px}.w-24{width:6rem}.w-\[calc\(100\%-2rem\)\]{width:calc(100% - 2rem)}.w-full{width:100%}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-64{width:16rem}.w-9{width:2.25rem}.w-8{width:2rem}.w-7{width:1.75rem}.min-w-0{min-width:0px}.min-w-\[16px\]{min-width:16px}.min-w-\[680px\]{min-width:680px}.max-w-sm{max-width:24rem}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-\[210mm\]{max-width:210mm}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-lg{max-width:32rem}.max-w-\[38px\]{max-width:38px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-x-3{column-gap:0.75rem}.gap-y-1{row-gap:0.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.break-all{word-break:break-all}.rounded-3xl{border-radius:1.5rem}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-t-xl{border-top-left-radius:0.75rem;border-top-right-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-200\/70{border-color:rgb(253 230 138 / 0.7)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-indigo-200\/70{border-color:rgb(199 210 254 / 0.7)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/70{border-color:rgb(51 65 85 / 0.7)}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-700\/90{border-color:rgb(51 65 85 / 0.9)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/90{border-color:rgb(30 41 59 / 0.9)}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-rose-200\/70{border-color:rgb(254 205 211 / 0.7)}.border-slate-900{--tw-border-opacity:1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.bg-slate-50\/90{background-color:rgb(248 250 252 / 0.9)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\/90{background-color:rgb(255 251 235 / 0.9)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/90{background-color:rgb(241 245 249 / 0.9)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-200\/70{background-color:rgb(226 232 240 / 0.7)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/70{background-color:rgb(30 41 59 / 0.7)}.bg-slate-800\/80{background-color:rgb(30 41 59 / 0.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950\/50{background-color:rgb(2 6 23 / 0.5)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-blue-50\/70{background-color:rgb(239 246 255 / 0.7)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-rose-50\/70{background-color:rgb(255 241 242 / 0.7)}.p-2{padding:0.5rem}.p-0\.5{padding:0.125rem}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:0.125rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-24{padding-bottom:6rem}.pb-\[calc\(0\.375rem\+env\(safe-area-inset-bottom\2c 0px\)\)\]{padding-bottom:calc(0.375rem + env(safe-area-inset-bottom,0px))}.pl-9{padding-left:2.25rem}.pr-0\.5{padding-right:0.125rem}.pr-1{padding-right:0.25rem}.pr-3{padding-right:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pl-8{padding-left:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-top{vertical-align:top}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-slate-900{accent-color:#0f172a}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-slate-900{--tw-ring-opacity:1;--tw-ring-color:rgb(15 23 42 / var(--tw-ring-opacity, 1))}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-200{transition-duration:200ms}.ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}.selection\:bg-slate-900 *::selection{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-slate-900::selection{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:border-rose-500:hover{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.hover\:border-slate-900:hover{--tw-border-opacity:1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.hover\:border-slate-400:hover{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-50\/50:hover{background-color:rgb(255 241 242 / 0.5)}.hover\:bg-rose-950\/60:hover{background-color:rgb(76 5 25 / 0.6)}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200\/80:hover{background-color:rgb(226 232 240 / 0.8)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50\/70:hover{background-color:rgb(248 250 252 / 0.7)}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-slate-500:focus{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.focus\:border-slate-900:focus{--tw-border-opacity:1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:grid{display:grid}.sm\:hidden{display:none}.sm\:w-full{width:100%}.sm\:w-64{width:16rem}.sm\:w-auto{width:auto}.sm\:min-w-0{min-width:0px}.sm\:flex-1{flex:1 1 0%}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:justify-center{justify-content:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:self-auto{align-self:auto}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-9{padding:2.25rem}.sm\:p-3\.5{padding:0.875rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-\[13px\]{font-size:13px}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:hidden{display:none}.lg\:translate-x-0{--tw-translate-x:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:p-7{padding:1.75rem}.lg\:pb-8{padding-bottom:2rem}}@media (min-width: 1280px){.xl\:col-span-4{grid-column:span 4 / span 4}.xl\:col-span-8{grid-column:span 8 / span 8}}</style><script src="https://apis.google.com/js/api.js?onload=__iframefcb451032" type="text/javascript" charset="UTF-8" gapi_processed="true"></script></head>
+  <!-- Aturan @page dinamis agar Struk Kasir (58mm/80mm) tidak terpaksa menjadi A4 -->
+  <style id="dynamic-print-page-style">
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.inset-x-3{left:0.75rem;right:0.75rem}.right-4{right:1rem}.top-4{top:1rem}.-right-1{right:-0.25rem}.-top-1{top:-0.25rem}.bottom-0{bottom:0px}.bottom-\[calc\(4\.35rem\+env\(safe-area-inset-bottom\2c 0px\)\)\]{bottom:calc(4.35rem + env(safe-area-inset-bottom,0px))}.left-0{left:0px}.left-3{left:0.75rem}.right-5{right:1.25rem}.top-0{top:0px}.top-1{top:0.25rem}.top-2\.5{top:0.625rem}.z-\[100\]{z-index:100}.z-\[70\]{z-index:70}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.col-span-1{grid-column:span 1 / span 1}.col-span-2{grid-column:span 2 / span 2}.col-span-3{grid-column:span 3 / span 3}.col-span-6{grid-column:span 6 / span 6}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-28{height:7rem}.h-full{height:100%}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-screen{height:100vh}.max-h-48{max-height:12rem}.max-h-52{max-height:13rem}.max-h-56{max-height:14rem}.max-h-60{max-height:15rem}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.max-h-\[94vh\]{max-height:94vh}.min-h-screen{min-height:100vh}.min-h-\[112px\]{min-height:112px}.w-24{width:6rem}.w-\[calc\(100\%-2rem\)\]{width:calc(100% - 2rem)}.w-full{width:100%}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-64{width:16rem}.w-8{width:2rem}.w-9{width:2.25rem}.min-w-0{min-width:0px}.min-w-\[16px\]{min-width:16px}.min-w-\[680px\]{min-width:680px}.max-w-sm{max-width:24rem}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-\[210mm\]{max-width:210mm}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-\[38px\]{max-width:38px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.scroll-mt-20{scroll-margin-top:5rem}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-x-3{column-gap:0.75rem}.gap-y-1{row-gap:0.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.break-all{word-break:break-all}.rounded-3xl{border-radius:1.5rem}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-t-xl{border-top-left-radius:0.75rem;border-top-right-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-200\/70{border-color:rgb(253 230 138 / 0.7)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-200\/70{border-color:rgb(199 210 254 / 0.7)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/70{border-color:rgb(51 65 85 / 0.7)}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-700\/90{border-color:rgb(51 65 85 / 0.9)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/90{border-color:rgb(30 41 59 / 0.9)}.border-rose-200\/70{border-color:rgb(254 205 211 / 0.7)}.border-slate-900{--tw-border-opacity:1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.bg-slate-50\/90{background-color:rgb(248 250 252 / 0.9)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-50\/90{background-color:rgb(255 251 235 / 0.9)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-50\/70{background-color:rgb(239 246 255 / 0.7)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/90{background-color:rgb(241 245 249 / 0.9)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-200\/70{background-color:rgb(226 232 240 / 0.7)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/70{background-color:rgb(30 41 59 / 0.7)}.bg-slate-800\/80{background-color:rgb(30 41 59 / 0.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950\/50{background-color:rgb(2 6 23 / 0.5)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-rose-50\/70{background-color:rgb(255 241 242 / 0.7)}.p-2{padding:0.5rem}.p-0\.5{padding:0.125rem}.p-1{padding:0.25rem}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0\.5{padding-bottom:0.125rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pb-24{padding-bottom:6rem}.pb-\[calc\(0\.375rem\+env\(safe-area-inset-bottom\2c 0px\)\)\]{padding-bottom:calc(0.375rem + env(safe-area-inset-bottom,0px))}.pl-9{padding-left:2.25rem}.pr-0\.5{padding-right:0.125rem}.pr-1{padding-right:0.25rem}.pr-3{padding-right:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pl-8{padding-left:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-top{vertical-align:top}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-slate-900{accent-color:#0f172a}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-slate-900{--tw-ring-opacity:1;--tw-ring-color:rgb(15 23 42 / var(--tw-ring-opacity, 1))}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-200{transition-duration:200ms}.ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}.selection\:bg-slate-900 *::selection{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-slate-900::selection{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:border-rose-500:hover{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}.hover\:border-slate-900:hover{--tw-border-opacity:1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.hover\:border-slate-400:hover{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-50\/50:hover{background-color:rgb(255 241 242 / 0.5)}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-950\/60:hover{background-color:rgb(76 5 25 / 0.6)}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200\/80:hover{background-color:rgb(226 232 240 / 0.8)}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50\/70:hover{background-color:rgb(248 250 252 / 0.7)}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-slate-500:focus{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.focus\:border-slate-900:focus{--tw-border-opacity:1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:grid{display:grid}.sm\:hidden{display:none}.sm\:w-full{width:100%}.sm\:w-64{width:16rem}.sm\:w-auto{width:auto}.sm\:min-w-0{min-width:0px}.sm\:flex-1{flex:1 1 0%}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:justify-center{justify-content:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-3{gap:0.75rem}.sm\:gap-4{gap:1rem}.sm\:self-auto{align-self:auto}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-9{padding:2.25rem}.sm\:p-3\.5{padding:0.875rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}.sm\:text-\[13px\]{font-size:13px}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:hidden{display:none}.lg\:translate-x-0{--tw-translate-x:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:p-7{padding:1.75rem}.lg\:pb-8{padding-bottom:2rem}}@media (min-width: 1280px){.xl\:col-span-4{grid-column:span 4 / span 4}.xl\:col-span-8{grid-column:span 8 / span 8}}</style><script src="https://apis.google.com/js/api.js?onload=__iframefcb640488" type="text/javascript" charset="UTF-8" gapi_processed="true"></script></head>
 <body class="bg-slate-50/90 text-slate-800 antialiased selection:bg-slate-900 selection:text-white">
 
   <!-- Toast Notification Container -->
@@ -292,14 +309,14 @@
         <div class="space-y-1 text-left">
           <div class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Menu Utama</div>
           <nav class="space-y-1">
-            <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs text-left transition-all text-slate-300 font-semibold">
+            <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-left transition-all bg-white text-slate-900 shadow-xs">
               <span class="flex items-center gap-3 min-w-0">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                 <span class="truncate">Dashboard</span>
               </span>
             </button>
 
-            <button type="button" data-nav="pos" onclick="switchTab('pos')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs text-left transition-all hover:bg-slate-800 hover:text-white text-slate-300 font-semibold">
+            <button type="button" data-nav="pos" onclick="switchTab('pos')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-left transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
               <span class="flex items-center gap-3 min-w-0">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                 <span class="truncate">Kasir (POS)</span>
@@ -314,7 +331,7 @@
               <span id="nav-lowstock-badge" class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white font-extrabold text-[10px] shrink-0">2</span>
             </button>
 
-            <button type="button" data-nav="finance" onclick="switchTab('finance')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs text-left transition-all hover:bg-slate-800 hover:text-white text-slate-300 font-semibold">
+            <button type="button" data-nav="finance" onclick="switchTab('finance')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-left transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
               <span class="flex items-center gap-3 min-w-0">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 <span class="truncate">Keuangan &amp; SDM</span>
@@ -322,7 +339,7 @@
               <span id="nav-receivable-badge" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] shrink-0">1</span>
             </button>
 
-            <button type="button" data-nav="reports" onclick="switchTab('reports')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs text-left transition-all hover:bg-slate-800 hover:text-white bg-white text-slate-900 font-bold shadow-xs">
+            <button type="button" data-nav="reports" onclick="switchTab('reports')" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-left transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
               <span class="flex items-center gap-3 min-w-0">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                 <span class="truncate">Laporan &amp; Jurnal</span>
@@ -371,7 +388,7 @@
     <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-7 pb-24 lg:pb-8 max-w-7xl mx-auto w-full" style="padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));">
 
       <!-- ==================== TAB 1: DASHBOARD ==================== -->
-      <section id="tab-dashboard" class="tab-section space-y-5 hidden">
+      <section id="tab-dashboard" class="tab-section space-y-5 tab-animate">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Dashboard</h2>
           <div class="flex flex-wrap items-center gap-2">
@@ -444,12 +461,6 @@
               <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Real-time</span>
             </div>
             <div id="dashboard-chart" class="h-44 flex items-end justify-between gap-2 pt-4 px-1">
-            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1 min-w-0" title="12 Des 2026: Rp 0">
-              <div class="text-[9px] font-bold text-slate-500 truncate w-full text-center"></div>
-              <div class="w-full max-w-[38px] rounded-t-xl bg-slate-900 transition-all duration-300" style="height: 4%"></div>
-              <div class="text-[10px] font-semibold text-slate-400">12/12</div>
-            </div>
-          
             <div class="flex-1 flex flex-col items-center justify-end h-full gap-1 min-w-0" title="13 Des 2026: Rp 0">
               <div class="text-[9px] font-bold text-slate-500 truncate w-full text-center"></div>
               <div class="w-full max-w-[38px] rounded-t-xl bg-slate-900 transition-all duration-300" style="height: 4%"></div>
@@ -468,22 +479,28 @@
               <div class="text-[10px] font-semibold text-slate-400">15/12</div>
             </div>
           
-            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1 min-w-0" title="16 Des 2026: Rp 600.000">
-              <div class="text-[9px] font-bold text-slate-500 truncate w-full text-center">600k</div>
-              <div class="w-full max-w-[38px] rounded-t-xl bg-slate-900 transition-all duration-300" style="height: 59%"></div>
+            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1 min-w-0" title="16 Des 2026: Rp 0">
+              <div class="text-[9px] font-bold text-slate-500 truncate w-full text-center"></div>
+              <div class="w-full max-w-[38px] rounded-t-xl bg-slate-900 transition-all duration-300" style="height: 4%"></div>
               <div class="text-[10px] font-semibold text-slate-400">16/12</div>
             </div>
           
-            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1 min-w-0" title="17 Des 2026: Rp 1.010.000">
-              <div class="text-[9px] font-bold text-slate-500 truncate w-full text-center">1.0jt</div>
-              <div class="w-full max-w-[38px] rounded-t-xl bg-slate-900 transition-all duration-300" style="height: 100%"></div>
+            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1 min-w-0" title="17 Des 2026: Rp 600.000">
+              <div class="text-[9px] font-bold text-slate-500 truncate w-full text-center">600k</div>
+              <div class="w-full max-w-[38px] rounded-t-xl bg-slate-900 transition-all duration-300" style="height: 59%"></div>
               <div class="text-[10px] font-semibold text-slate-400">17/12</div>
             </div>
           
-            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1 min-w-0" title="18 Des 2026: Rp 410.000">
+            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1 min-w-0" title="18 Des 2026: Rp 1.010.000">
+              <div class="text-[9px] font-bold text-slate-500 truncate w-full text-center">1.0jt</div>
+              <div class="w-full max-w-[38px] rounded-t-xl bg-slate-900 transition-all duration-300" style="height: 100%"></div>
+              <div class="text-[10px] font-semibold text-slate-400">18/12</div>
+            </div>
+          
+            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1 min-w-0" title="19 Des 2026: Rp 410.000">
               <div class="text-[9px] font-bold text-slate-500 truncate w-full text-center">410k</div>
               <div class="w-full max-w-[38px] rounded-t-xl bg-blue-600 transition-all duration-300" style="height: 41%"></div>
-              <div class="text-[10px] font-semibold text-blue-600 font-extrabold">18/12</div>
+              <div class="text-[10px] font-semibold text-blue-600 font-extrabold">19/12</div>
             </div>
           </div>
           </div>
@@ -526,7 +543,7 @@
               <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 truncate">Penjualan INV-2603 - Ibu Rina (Cicalengka) (Transfer Bank)</div>
-                  <div class="text-[11px] text-slate-500">18 Des 2026 • JRN-INV-2603</div>
+                  <div class="text-[11px] text-slate-500">19 Des 2026 • JRN-INV-2603</div>
                 </div>
                 <div class="text-xs font-extrabold text-slate-900 shrink-0">Rp 410.000</div>
               </div>
@@ -534,7 +551,7 @@
               <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 truncate">HPP Penjualan INV-2603</div>
-                  <div class="text-[11px] text-slate-500">18 Des 2026 • JRN-HPP-INV-2603</div>
+                  <div class="text-[11px] text-slate-500">19 Des 2026 • JRN-HPP-INV-2603</div>
                 </div>
                 <div class="text-xs font-extrabold text-slate-900 shrink-0">Rp 242.500</div>
               </div>
@@ -542,7 +559,7 @@
               <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 truncate">Upah Borongan SLIP-2601 - Kang Asep (80 btg)</div>
-                  <div class="text-[11px] text-slate-500">17 Des 2026 • JRN-PW-SLIP-2601</div>
+                  <div class="text-[11px] text-slate-500">18 Des 2026 • JRN-PW-SLIP-2601</div>
                 </div>
                 <div class="text-xs font-extrabold text-slate-900 shrink-0">Rp 220.000</div>
               </div>
@@ -550,7 +567,7 @@
               <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 truncate">Penjualan INV-2602 - CV. Mandiri Interior (Tempo / Piutang)</div>
-                  <div class="text-[11px] text-slate-500">17 Des 2026 • JRN-INV-2602</div>
+                  <div class="text-[11px] text-slate-500">18 Des 2026 • JRN-INV-2602</div>
                 </div>
                 <div class="text-xs font-extrabold text-slate-900 shrink-0">Rp 1.010.000</div>
               </div>
@@ -558,7 +575,7 @@
               <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 truncate">HPP Penjualan INV-2602</div>
-                  <div class="text-[11px] text-slate-500">17 Des 2026 • JRN-HPP-INV-2602</div>
+                  <div class="text-[11px] text-slate-500">18 Des 2026 • JRN-HPP-INV-2602</div>
                 </div>
                 <div class="text-xs font-extrabold text-slate-900 shrink-0">Rp 605.000</div>
               </div>
@@ -566,7 +583,7 @@
               <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 truncate">Penjualan INV-2601 - Bpk. Hendra (Proyek Cibaduyut) (Tunai)</div>
-                  <div class="text-[11px] text-slate-500">16 Des 2026 • JRN-INV-2601</div>
+                  <div class="text-[11px] text-slate-500">17 Des 2026 • JRN-INV-2601</div>
                 </div>
                 <div class="text-xs font-extrabold text-slate-900 shrink-0">Rp 620.000</div>
               </div>
@@ -594,7 +611,7 @@
 
             <!-- Grid Katalog Produk -->
             <div id="pos-product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
-          <button type="button" onclick="addToCart('PRD-01')" class="text-left bg-white rounded-2xl border border-slate-900 ring-1 ring-slate-900 p-3 sm:p-3.5 shadow-2xs transition-all active:scale-[0.98] flex flex-col justify-between min-h-[112px]">
+          <button type="button" onclick="addToCart('PRD-01')" class="text-left bg-white rounded-2xl border border-slate-200/80 hover:border-slate-400 p-3 sm:p-3.5 shadow-2xs transition-all active:scale-[0.98] flex flex-col justify-between min-h-[112px]">
             <div class="space-y-1">
               <div class="flex items-start justify-between gap-1.5">
                 <div class="font-bold text-slate-900 text-xs sm:text-[13px] leading-snug line-clamp-2">Profil C7 Kecil (7 cm)</div>
@@ -605,7 +622,7 @@
               </div>
             </div>
             <div class="flex items-end justify-between mt-3 pt-2 border-t border-slate-100">
-              <div><span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-extrabold">5x</span></div>
+              <div></div>
               <div class="text-right">
                 <span class="font-extrabold text-slate-900 text-xs sm:text-sm">Rp 14.000</span>
                 <span class="text-[10px] text-slate-400">/btg</span>
@@ -886,7 +903,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
               <div class="flex items-center gap-2">
                 <h3 class="font-extrabold text-slate-900 text-sm">Faktur Penjualan Baru</h3>
-                <span id="pos-cart-count" class="px-2 py-0.5 rounded-full bg-slate-900 text-white font-bold text-xs">5</span>
+                <span id="pos-cart-count" class="px-2 py-0.5 rounded-full bg-slate-900 text-white font-bold text-xs">0</span>
               </div>
               <button type="button" onclick="clearCart()" class="text-xs text-rose-600 hover:underline font-medium">Kosongkan</button>
             </div>
@@ -896,19 +913,7 @@
               <input type="text" id="pos-customer-name" placeholder="Contoh: Bpk. Hendra / Proyek Perumahan" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-sm sm:text-xs focus:outline-none focus:border-slate-900">
             </div>
 
-            <div id="pos-cart-items" class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
-          <div class="min-w-0 flex-1">
-            <div class="font-bold text-slate-900 text-xs truncate">Profil C7 Kecil (7 cm)</div>
-            <div class="text-[11px] text-slate-500">Rp 14.000 × 5 = <strong class="text-slate-900">Rp 70.000</strong></div>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="updateCartQty('PRD-01', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-100">-</button>
-            <input type="number" min="1" value="5" onchange="setCartQty('PRD-01', this.value)" class="w-10 h-7 text-center text-xs font-bold border border-slate-200 rounded-lg bg-white">
-            <button type="button" onclick="updateCartQty('PRD-01', 1)" class="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold hover:bg-slate-800">+</button>
-          </div>
-        </div>
-      </div>
+            <div id="pos-cart-items" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"><div class="py-5 text-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">Klik produk lis gypsum di samping untuk menambahkan ke faktur.</div></div>
 
             <div class="border-t border-slate-100 pt-2.5 space-y-2 text-xs">
               <div class="grid grid-cols-2 gap-2 items-start">
@@ -968,7 +973,7 @@
                 </div>
                 <div class="flex items-center justify-between text-xs pt-0.5">
                   <span class="text-amber-900 font-medium">Sisa Piutang Pelanggan:</span>
-                  <span id="pos-remaining-debt" class="font-extrabold text-rose-600">Rp 70.000</span>
+                  <span id="pos-remaining-debt" class="font-extrabold text-rose-600">Rp 0</span>
                 </div>
               </div>
 
@@ -976,7 +981,7 @@
               <div class="bg-slate-900 text-white rounded-xl p-3 space-y-1">
                 <div class="flex justify-between text-slate-400 text-[11px]">
                   <span>Subtotal</span>
-                  <span id="pos-subtotal">Rp 70.000</span>
+                  <span id="pos-subtotal">Rp 0</span>
                 </div>
                 <div id="pos-discount-row" class="hidden justify-between text-rose-400 text-[11px]">
                   <span id="pos-discount-row-label">Diskon</span>
@@ -988,7 +993,7 @@
                 </div>
                 <div class="flex justify-between items-center pt-1.5 border-t border-slate-800">
                   <span class="font-bold text-xs">TOTAL BAYAR</span>
-                  <span id="pos-grand-total" class="text-base font-extrabold text-blue-400">Rp 70.000</span>
+                  <span id="pos-grand-total" class="text-base font-extrabold text-blue-400">Rp 0</span>
                 </div>
               </div>
 
@@ -1287,7 +1292,7 @@
       </section>
 
       <!-- ==================== TAB 4: KEUANGAN & SDM ==================== -->
-      <section id="tab-finance" class="tab-section space-y-5 hidden">
+      <section id="tab-finance" class="tab-section hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Keuangan &amp; SDM</h2>
           <div class="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-xl bg-slate-200/70 p-1">
@@ -1356,7 +1361,7 @@
           <tr class="hover:bg-slate-50/70">
             <td class="py-3 px-4 font-mono font-bold text-slate-900">INV-2602</td>
             <td class="py-3 px-4 font-semibold text-slate-800">CV. Mandiri Interior</td>
-            <td class="py-3 px-4 text-slate-600">1 Jan 2027</td>
+            <td class="py-3 px-4 text-slate-600">2 Jan 2027</td>
             <td class="py-3 px-4 text-right text-slate-700">Rp 1.010.000</td>
             <td class="py-3 px-4 text-right font-semibold text-emerald-700">Rp 400.000</td>
             <td class="py-3 px-4 text-right font-extrabold text-rose-600">Rp 610.000</td>
@@ -1432,7 +1437,7 @@
                 <tbody id="piecework-table-body" class="divide-y divide-slate-100">
         <tr class="hover:bg-slate-50/70">
           <td class="py-3 px-4 font-mono font-bold text-slate-900">SLIP-2601</td>
-          <td class="py-3 px-4 text-slate-600">17 Des 2026</td>
+          <td class="py-3 px-4 text-slate-600">18 Des 2026</td>
           <td class="py-3 px-4 font-bold text-slate-900">Kang Asep</td>
           <td class="py-3 px-4 text-slate-700">Profil C7 Kecil (7 cm)</td>
           <td class="py-3 px-4 text-center font-semibold">80 btg</td>
@@ -1498,7 +1503,7 @@
       </section>
 
       <!-- ==================== TAB 5: LAPORAN & JURNAL KEUANGAN ==================== -->
-      <section id="tab-reports" class="tab-section space-y-5 tab-animate">
+      <section id="tab-reports" class="tab-section hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Laporan &amp; Pembukuan</h2>
           <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-xl bg-slate-200/70 p-1">
@@ -1610,7 +1615,7 @@
                 <tbody id="rep-transactions-body" class="divide-y divide-slate-100 text-xs">
         <tr class="hover:bg-slate-50/70">
           <td class="py-3 px-4 font-mono font-bold text-slate-900">INV-2603</td>
-          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">18 Des 2026 09:40</td>
+          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">19 Des 2026 09:40</td>
           <td class="py-3 px-4 font-semibold text-slate-800">Ibu Rina (Cicalengka)</td>
           <td class="py-3 px-4 text-slate-600">Oky (Owner)</td>
           <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-700">Transfer Bank</span></td>
@@ -1663,7 +1668,7 @@
                 <tbody class="divide-y divide-slate-100">
                   
                       <tr class="border-t-2 border-slate-200/80">
-                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">18 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-INV-2603</div></td>
+                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">19 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-INV-2603</div></td>
                         <td class="py-2 px-4 text-slate-900 font-semibold">
                           <div class="text-[11px] text-slate-500 font-normal mb-0.5">Penjualan INV-2603 - Ibu Rina (Cicalengka) (Transfer Bank)</div>
                           <div>1102 - Bank / QRIS / Transfer</div>
@@ -1683,7 +1688,7 @@
                       </tr>
                     
                       <tr class="border-t-2 border-slate-200/80">
-                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">18 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-HPP-INV-2603</div></td>
+                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">19 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-HPP-INV-2603</div></td>
                         <td class="py-2 px-4 text-slate-900 font-semibold">
                           <div class="text-[11px] text-slate-500 font-normal mb-0.5">HPP Penjualan INV-2603</div>
                           <div>5101 - Harga Pokok Penjualan (HPP)</div>
@@ -1703,7 +1708,7 @@
                       </tr>
                     
                       <tr class="border-t-2 border-slate-200/80">
-                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">17 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-PW-SLIP-2601</div></td>
+                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">18 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-PW-SLIP-2601</div></td>
                         <td class="py-2 px-4 text-slate-900 font-semibold">
                           <div class="text-[11px] text-slate-500 font-normal mb-0.5">Upah Borongan SLIP-2601 - Kang Asep (80 btg)</div>
                           <div>5201 - Beban Upah Borongan Tukang</div>
@@ -1723,7 +1728,7 @@
                       </tr>
                     
                       <tr class="border-t-2 border-slate-200/80">
-                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">17 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-INV-2602</div></td>
+                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">18 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-INV-2602</div></td>
                         <td class="py-2 px-4 text-slate-900 font-semibold">
                           <div class="text-[11px] text-slate-500 font-normal mb-0.5">Penjualan INV-2602 - CV. Mandiri Interior (Tempo / Piutang)</div>
                           <div>1101 - Kas Workshop</div>
@@ -1753,7 +1758,7 @@
                       </tr>
                     
                       <tr class="border-t-2 border-slate-200/80">
-                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">17 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-HPP-INV-2602</div></td>
+                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">18 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-HPP-INV-2602</div></td>
                         <td class="py-2 px-4 text-slate-900 font-semibold">
                           <div class="text-[11px] text-slate-500 font-normal mb-0.5">HPP Penjualan INV-2602</div>
                           <div>5101 - Harga Pokok Penjualan (HPP)</div>
@@ -1773,7 +1778,7 @@
                       </tr>
                     
                       <tr class="border-t-2 border-slate-200/80">
-                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">16 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-INV-2601</div></td>
+                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">17 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-INV-2601</div></td>
                         <td class="py-2 px-4 text-slate-900 font-semibold">
                           <div class="text-[11px] text-slate-500 font-normal mb-0.5">Penjualan INV-2601 - Bpk. Hendra (Proyek Cibaduyut) (Tunai)</div>
                           <div>1101 - Kas Workshop</div>
@@ -1803,7 +1808,7 @@
                       </tr>
                     
                       <tr class="border-t-2 border-slate-200/80">
-                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">16 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-HPP-INV-2601</div></td>
+                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">17 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-HPP-INV-2601</div></td>
                         <td class="py-2 px-4 text-slate-900 font-semibold">
                           <div class="text-[11px] text-slate-500 font-normal mb-0.5">HPP Penjualan INV-2601</div>
                           <div>5101 - Harga Pokok Penjualan (HPP)</div>
@@ -1823,7 +1828,7 @@
                       </tr>
                     
                       <tr class="border-t-2 border-slate-200/80">
-                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">11 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-OPEN</div></td>
+                        <td class="py-2 px-4 text-slate-600 align-top whitespace-nowrap"><div class="font-bold text-slate-900">12 Des 2026</div><div class="font-mono text-[10px] text-slate-400">JRN-OPEN</div></td>
                         <td class="py-2 px-4 text-slate-900 font-semibold">
                           <div class="text-[11px] text-slate-500 font-normal mb-0.5">Saldo Awal Workshop OKY GYPSUM</div>
                           <div>1101 - Kas Workshop</div>
@@ -1875,33 +1880,33 @@
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))] grid grid-cols-4 gap-1 shadow-lg">
-    <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition-colors text-slate-500 font-bold">
+    <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold text-slate-900 bg-slate-100 transition-colors">
       <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
       <span>Home</span>
     </button>
-    <button type="button" data-nav="pos" onclick="switchTab('pos')" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition-colors text-slate-500 font-bold">
+    <button type="button" data-nav="pos" onclick="switchTab('pos')" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-slate-500 transition-colors">
       <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
       <span>Kasir</span>
     </button>
-    <button type="button" data-nav="finance" onclick="switchTab('finance')" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition-colors text-slate-500 font-bold">
+    <button type="button" data-nav="finance" onclick="switchTab('finance')" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-slate-500 transition-colors">
       <span id="mobile-receivable-dot" class="absolute top-1 right-5 w-2 h-2 rounded-full bg-amber-500"></span>
       <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
       <span>Keuangan</span>
     </button>
-    <button type="button" data-nav="reports" onclick="switchTab('reports')" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] transition-colors text-slate-900 bg-slate-100 font-extrabold">
+    <button type="button" data-nav="reports" onclick="switchTab('reports')" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold text-slate-500 transition-colors">
       <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
       <span>Laporan</span>
     </button>
   </nav>
 
   <!-- Floating Cart Bar (Khusus Mobile - hilang otomatis saat detail pembayaran terlihat) -->
-  <div id="mobile-cart-bar" style="display: none;" class="lg:hidden fixed bottom-[calc(4.35rem+env(safe-area-inset-bottom,0px))] inset-x-3 z-30 transition-all duration-200 hidden" hidden="">
+  <div id="mobile-cart-bar" hidden="" style="display: none;" class="lg:hidden fixed bottom-[calc(4.35rem+env(safe-area-inset-bottom,0px))] inset-x-3 z-30 hidden transition-all duration-200">
     <button type="button" onclick="scrollToCart()" class="w-full bg-slate-900/95 backdrop-blur-md text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700/90 flex items-center justify-between active:scale-[0.99] transition-transform">
       <div class="flex items-center gap-2.5">
-        <span id="mobile-cart-count" class="px-2.5 py-0.5 rounded-full bg-blue-500 text-white font-extrabold text-xs">5</span>
+        <span id="mobile-cart-count" class="px-2.5 py-0.5 rounded-full bg-blue-500 text-white font-extrabold text-xs">0</span>
         <span class="text-xs font-bold">Lihat Keranjang &amp; Bayar</span>
       </div>
-      <span id="mobile-cart-total" class="text-sm font-extrabold text-blue-400">Rp 70.000</span>
+      <span id="mobile-cart-total" class="text-sm font-extrabold text-blue-400">Rp 0</span>
     </button>
   </div>
 
@@ -2120,11 +2125,26 @@
             <button type="button" id="inv-format-faktur" onclick="switchInvoiceFormat('faktur')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs whitespace-nowrap">Surat Faktur (A4)</button>
             <button type="button" id="inv-format-struk" onclick="switchInvoiceFormat('struk')" class="px-2.5 py-1 rounded-md text-slate-600 whitespace-nowrap">Struk Kasir</button>
           </div>
-          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap">
-            <span>Cetak / PDF A4</span>
+          <!-- Pemilih lebar kertas thermal khusus mode Struk Kasir -->
+          <div id="inv-struk-size-switcher" class="hidden inline-flex rounded-lg bg-slate-200 p-0.5 text-[11px] font-bold">
+            <button type="button" id="inv-size-58" onclick="setStrukWidth(58)" class="px-2 py-1 rounded-md text-slate-600 whitespace-nowrap">58mm</button>
+            <button type="button" id="inv-size-80" onclick="setStrukWidth(80)" class="px-2 py-1 rounded-md bg-white text-slate-900 shadow-2xs whitespace-nowrap">80mm</button>
+          </div>
+          <button type="button" id="inv-download-pdf-btn" onclick="downloadStrukPdf()" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap" title="Unduh PDF ukuran struk pas tanpa A4/Letter">
+            <span>PDF Struk</span>
+          </button>
+          <button type="button" id="inv-download-png-btn" onclick="downloadStrukPng()" class="hidden px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap" title="Unduh gambar PNG struk untuk WhatsApp atau printer thermal">
+            <span>PNG</span>
+          </button>
+          <button type="button" onclick="printCurrentDocument()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1 whitespace-nowrap">
+            <span id="inv-print-btn-label">Cetak / PDF A4</span>
           </button>
           <button type="button" onclick="closeModal('invoice-modal')" class="hidden sm:inline-flex text-slate-500 hover:text-slate-800 p-1.5">✕</button>
         </div>
+      </div>
+      <!-- Tips singkat khusus mode Struk Kasir pada HP Android -->
+      <div id="inv-struk-tip" class="hidden px-4 py-2 bg-amber-50 border-b border-amber-200 text-[11px] text-amber-900 shrink-0">
+        Jika menu Print HP tetap memaksa kertas <strong>Letter/A4</strong>, gunakan tombol <strong>PDF Struk</strong> atau <strong>PNG</strong> agar ukuran file otomatis pas <span id="inv-struk-tip-size">80mm</span>.
       </div>
       <div id="invoice-modal-scroll-wrap" class="p-3 sm:p-6 overflow-auto bg-slate-200/70 flex justify-start sm:justify-center">
         <div id="invoice-print-area" class="bg-white border border-slate-300 shadow-sm p-6 sm:p-9 min-w-[680px] sm:min-w-0 w-full max-w-[210mm] text-slate-900"></div>
@@ -2354,7 +2374,7 @@
         <div class="p-3 rounded-xl border bg-slate-50 border-slate-200/70">
           <div class="flex items-center justify-between gap-2">
             <strong class="text-slate-900 text-xs">Selamat Datang di OKY GYPSUM</strong>
-            <span class="text-[10px] text-slate-400 shrink-0">18 Des 2026 15:40</span>
+            <span class="text-[10px] text-slate-400 shrink-0">19 Des 2026 14:32</span>
           </div>
           <p class="text-[11px] text-slate-600 mt-0.5">Aplikasi siap digunakan. Seluruh data tersimpan otomatis di perangkat dan dapat disinkronkan ke Cloud.</p>
         </div>
@@ -2550,6 +2570,7 @@
     const STORE_CODE_KEY = 'oky_gypsum_store_code_v1';
     const CUSTOM_FB_KEY = 'oky_gypsum_custom_fb_v1';
     const NOTIF_SOUND_KEY = 'oky_gypsum_notif_sound_v1';
+    const STRUK_WIDTH_KEY = 'oky_gypsum_struk_width_v1';
     const CURRENT_DEVICE_ID = 'DEV-' + Math.random().toString(36).slice(2, 8).toUpperCase();
 
     const DEFAULT_OKY_FIREBASE_CONFIG = {
@@ -2624,6 +2645,7 @@
     let accountingSubTab = 'journal';
     let currentPreviewDoc = null;
     let currentInvoiceFormat = 'faktur';
+    let currentStrukWidthMm = 80;
     let deferredInstallPrompt = null;
     let cartBarScrollRaf = null;
     let autoScrollHideUntil = 0;
@@ -5049,6 +5071,355 @@
     }
 
     // ==================== PRATINJAU & CETAK FAKTUR / NOTA ====================
+    /**
+     * Mengubah lebar kertas thermal struk (58mm atau 80mm) dan menyimpannya ke localStorage.
+     */
+    function setStrukWidth(mm) {
+      currentStrukWidthMm = Number(mm) === 58 ? 58 : 80;
+      safeStorageSet(STRUK_WIDTH_KEY, String(currentStrukWidthMm));
+      updateStrukControlsUI(currentPreviewDoc && currentPreviewDoc.type === 'sale' && currentInvoiceFormat === 'struk');
+      if (currentPreviewDoc && currentPreviewDoc.type === 'sale' && currentInvoiceFormat === 'struk') {
+        renderSaleInvoiceArea(currentPreviewDoc.data, 'struk');
+        requestAnimationFrame(updatePrintPageStyle);
+      }
+    }
+
+    /**
+     * Menampilkan atau menyembunyikan tombol ukuran & unduh khusus Struk Kasir.
+     */
+    function updateStrukControlsUI(showStrukTools) {
+      const isStruk = Boolean(showStrukTools);
+      document.getElementById('inv-struk-size-switcher')?.classList.toggle('hidden', !isStruk);
+      document.getElementById('inv-download-pdf-btn')?.classList.toggle('hidden', !isStruk);
+      document.getElementById('inv-download-png-btn')?.classList.toggle('hidden', !isStruk);
+      document.getElementById('inv-struk-tip')?.classList.toggle('hidden', !isStruk);
+
+      const tipSize = document.getElementById('inv-struk-tip-size');
+      if (tipSize) tipSize.textContent = `${currentStrukWidthMm}mm`;
+
+      const printLbl = document.getElementById('inv-print-btn-label');
+      if (printLbl) printLbl.textContent = isStruk ? `Cetak Struk (${currentStrukWidthMm}mm)` : 'Cetak / PDF A4';
+
+      const btn58 = document.getElementById('inv-size-58');
+      const btn80 = document.getElementById('inv-size-80');
+      if (btn58 && btn80) {
+        btn58.className = currentStrukWidthMm === 58
+          ? 'px-2 py-1 rounded-md bg-white text-slate-900 shadow-2xs whitespace-nowrap'
+          : 'px-2 py-1 rounded-md text-slate-600 whitespace-nowrap';
+        btn80.className = currentStrukWidthMm === 80
+          ? 'px-2 py-1 rounded-md bg-white text-slate-900 shadow-2xs whitespace-nowrap'
+          : 'px-2 py-1 rounded-md text-slate-600 whitespace-nowrap';
+      }
+
+      const wrap = document.getElementById('invoice-modal-scroll-wrap');
+      if (wrap) {
+        wrap.classList.toggle('justify-center', isStruk);
+        wrap.classList.toggle('justify-start', !isStruk);
+      }
+    }
+
+    /**
+     * Memperbarui aturan @page secara dinamis agar printer thermal/PDF menerima ukuran kertas kecil.
+     */
+    function updatePrintPageStyle() {
+      const styleEl = document.getElementById('dynamic-print-page-style');
+      if (!styleEl) return;
+
+      const isStruk = currentPreviewDoc && currentPreviewDoc.type === 'sale' && currentInvoiceFormat === 'struk';
+      if (isStruk) {
+        const area = document.getElementById('invoice-print-area');
+        const sale = currentPreviewDoc.data;
+        const itemCount = (sale && Array.isArray(sale.items)) ? sale.items.length : 1;
+        // Konversi tinggi elemen (px @96dpi) ke mm dengan buffer agar tidak terpotong ke halaman 2
+        const measuredMm = (area && area.scrollHeight > 0)
+          ? Math.ceil((area.scrollHeight * 25.4) / 96) + 12
+          : (105 + itemCount * 14);
+        const heightMm = Math.max(85, measuredMm);
+        document.documentElement.style.setProperty('--struk-width', `${currentStrukWidthMm}mm`);
+        document.body.classList.add('printing-struk');
+        styleEl.textContent = `@page { size: ${currentStrukWidthMm}mm ${heightMm}mm; margin: 0mm; }`;
+      } else {
+        document.body.classList.remove('printing-struk');
+        styleEl.textContent = `@page { size: A4 portrait; margin: 10mm; }`;
+      }
+    }
+
+    /**
+     * Menjalankan dialog cetak browser dengan ukuran halaman yang sudah disinkronkan.
+     */
+    function printCurrentDocument() {
+      updatePrintPageStyle();
+      window.print();
+    }
+
+    /**
+     * Memecah teks panjang menjadi beberapa baris agar tidak keluar lebar kanvas struk.
+     */
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines.length ? lines : [''];
+    }
+
+    /**
+     * Merender struk kasir ke elemen HTML5 Canvas beresolusi tinggi (exact 58mm atau 80mm).
+     */
+    function renderStrukCanvas(sale, widthMm) {
+      const is58 = Number(widthMm) === 58;
+      const scale = 3; // Resolusi tinggi agar teks tajam di thermal printer & WhatsApp
+      const logicalWidth = is58 ? 220 : 302;
+      const padX = is58 ? 12 : 16;
+      const padY = 14;
+      const contentW = logicalWidth - padX * 2;
+      const baseFontSize = is58 ? 9.5 : 10.5;
+      const lineH = is58 ? 13 : 15;
+      const fontFamily = '"Courier New", Courier, monospace';
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas tidak tersedia di perangkat ini.');
+
+      // Helper untuk menjalankan pass pengukuran tinggi (draw=false) lalu menggambar (draw=true)
+      const runPass = (draw) => {
+        let y = padY;
+        const setFont = (size, bold = false) => {
+          ctx.font = `${bold ? 'bold ' : ''}${size}px ${fontFamily}`;
+        };
+        const drawText = (text, x, align = 'left', color = '#000000') => {
+          if (!draw) return;
+          ctx.fillStyle = color;
+          ctx.textAlign = align;
+          ctx.textBaseline = 'top';
+          ctx.fillText(String(text), x, y);
+          ctx.textAlign = 'left';
+        };
+        const drawDashedLine = () => {
+          y += 4;
+          if (draw) {
+            ctx.save();
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(padX, y);
+            ctx.lineTo(logicalWidth - padX, y);
+            ctx.stroke();
+            ctx.restore();
+          }
+          y += 8;
+        };
+        const drawPair = (left, right, bold = false, size = baseFontSize) => {
+          setFont(size, bold);
+          drawText(left, padX, 'left');
+          drawText(right, logicalWidth - padX, 'right');
+          y += lineH + (bold ? 1 : 0);
+        };
+
+        // Header Toko
+        setFont(is58 ? 13 : 15, true);
+        drawText('OKY GYPSUM', logicalWidth / 2, 'center');
+        y += is58 ? 16 : 19;
+
+        setFont(baseFontSize - 0.5, false);
+        drawText('Specialist Interior', logicalWidth / 2, 'center');
+        y += lineH - 1;
+
+        setFont(baseFontSize - 1, false);
+        drawText(`${sale.id} • ${formatDateID(sale.date)} ${sale.time || ''}`, logicalWidth / 2, 'center', '#334155');
+        y += lineH - 1;
+
+        drawDashedLine();
+
+        // Info Transaksi
+        setFont(baseFontSize - 0.5, false);
+        wrapCanvasText(ctx, `Pelanggan: ${sale.customer || 'Pelanggan Umum'}`, contentW).forEach(line => {
+          drawText(line, padX, 'left');
+          y += lineH - 1;
+        });
+        wrapCanvasText(ctx, `Kasir: ${sale.cashierName || '-'}`, contentW).forEach(line => {
+          drawText(line, padX, 'left');
+          y += lineH - 1;
+        });
+        drawText(`Bayar: ${sale.method || '-'}`, padX, 'left');
+        y += lineH - 1;
+
+        drawDashedLine();
+
+        // Daftar Barang
+        (sale.items || []).forEach(i => {
+          setFont(baseFontSize, true);
+          wrapCanvasText(ctx, i.name, contentW).forEach(line => {
+            drawText(line, padX, 'left');
+            y += lineH - 1;
+          });
+          drawPair(`${i.qty} x ${formatIDR(i.price)}`, formatIDR(i.qty * i.price), false, baseFontSize - 0.3);
+          y += 2;
+        });
+
+        drawDashedLine();
+
+        // Rincian Nominal
+        drawPair('Subtotal', formatIDR(sale.subtotal));
+        if ((Number(sale.discount) || 0) > 0) {
+          drawPair('Diskon', `-${formatIDR(sale.discount)}`);
+        }
+        if ((Number(sale.tax) || 0) > 0) {
+          drawPair('PPN 11%', formatIDR(sale.tax));
+        }
+        drawDashedLine();
+        drawPair('TOTAL', formatIDR(sale.total), true, baseFontSize + 1.5);
+        drawPair('Dibayar', formatIDR(sale.paidAmount));
+        if ((Number(sale.remainingDebt) || 0) > 0) {
+          drawPair('Sisa Piutang', formatIDR(sale.remainingDebt), true);
+        } else {
+          drawPair('Kembalian', formatIDR(sale.change || 0));
+        }
+
+        drawDashedLine();
+
+        // Footer
+        setFont(baseFontSize - 0.5, false);
+        drawText('Terima kasih atas kepercayaan Anda!', logicalWidth / 2, 'center', '#1e293b');
+        y += lineH + padY;
+
+        return Math.ceil(y);
+      };
+
+      const totalHeight = runPass(false);
+      canvas.width = logicalWidth * scale;
+      canvas.height = totalHeight * scale;
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, logicalWidth, totalHeight);
+      runPass(true);
+
+      return canvas;
+    }
+
+    /**
+     * Mengubah DataURL Base64 menjadi Uint8Array untuk penyusunan file PDF biner.
+     */
+    function dataUrlToUint8Array(dataUrl) {
+      const base64 = (dataUrl.split(',')[1] || '');
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    /**
+     * Membungkus gambar JPEG struk menjadi file PDF 1.4 berukuran fisik pas (58mm/80mm x tinggi otomatis) tanpa library eksternal.
+     */
+    function buildPdfFromJpeg(jpegBytes, imgWidthPx, imgHeightPx, widthMm) {
+      const mmToPt = 72 / 25.4;
+      const wPt = widthMm * mmToPt;
+      const hPt = wPt * (imgHeightPx / imgWidthPx);
+      const wStr = wPt.toFixed(2);
+      const hStr = hPt.toFixed(2);
+      const encoder = new TextEncoder();
+      const chunks = [];
+      let offset = 0;
+
+      const pushBytes = (bytes) => {
+        chunks.push(bytes);
+        offset += bytes.length;
+      };
+      const pushStr = (str) => pushBytes(encoder.encode(str));
+
+      const offsets = [0];
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      offsets.push(offset);
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      offsets.push(offset);
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      offsets.push(offset);
+      pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wStr} ${hStr}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+      offsets.push(offset);
+      pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgWidthPx} /Height ${imgHeightPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      pushBytes(jpegBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      const contentStream = `q\n${wStr} 0 0 ${hStr} 0 0 cm\n/Im0 Do\nQ\n`;
+      offsets.push(offset);
+      pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+      const xrefOffset = offset;
+      pushStr(`xref\n0 ${offsets.length}\n`);
+      pushStr('0000000000 65535 f \n');
+      for (let i = 1; i < offsets.length; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+      pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    /**
+     * Mengunduh Struk Kasir langsung sebagai PDF ukuran pas (58mm atau 80mm).
+     */
+    function downloadStrukPdf() {
+      if (!currentPreviewDoc || currentPreviewDoc.type !== 'sale') return;
+      try {
+        const sale = currentPreviewDoc.data;
+        const canvas = renderStrukCanvas(sale, currentStrukWidthMm);
+        const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.94);
+        const jpegBytes = dataUrlToUint8Array(jpegDataUrl);
+        const pdfBlob = buildPdfFromJpeg(jpegBytes, canvas.width, canvas.height, currentStrukWidthMm);
+        const url = URL.createObjectURL(pdfBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `STRUK_${sale.id}_${currentStrukWidthMm}mm.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast(`PDF Struk (${currentStrukWidthMm}mm) berhasil diunduh!`, 'success');
+      } catch (err) {
+        console.error('Struk PDF error:', err);
+        showToast('Gagal membuat PDF struk: ' + err.message, 'error');
+      }
+    }
+
+    /**
+     * Mengunduh Struk Kasir sebagai gambar PNG beresolusi tinggi (cocok untuk WhatsApp & printer thermal).
+     */
+    function downloadStrukPng() {
+      if (!currentPreviewDoc || currentPreviewDoc.type !== 'sale') return;
+      try {
+        const sale = currentPreviewDoc.data;
+        const canvas = renderStrukCanvas(sale, currentStrukWidthMm);
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `STRUK_${sale.id}_${currentStrukWidthMm}mm.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Gambar PNG Struk (${currentStrukWidthMm}mm) berhasil diunduh!`, 'success');
+      } catch (err) {
+        console.error('Struk PNG error:', err);
+        showToast('Gagal membuat PNG struk: ' + err.message, 'error');
+      }
+    }
+
     function previewSaleInvoice(saleId) {
       const sale = appState.sales.find(s => s.id === saleId);
       if (!sale) return;
@@ -5068,23 +5439,29 @@
         btnF.className = fmt === 'faktur' ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs whitespace-nowrap' : 'px-2.5 py-1 rounded-md text-slate-600 whitespace-nowrap';
         btnS.className = fmt === 'struk' ? 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-2xs whitespace-nowrap' : 'px-2.5 py-1 rounded-md text-slate-600 whitespace-nowrap';
       }
+      updateStrukControlsUI(fmt === 'struk' && currentPreviewDoc && currentPreviewDoc.type === 'sale');
       if (currentPreviewDoc && currentPreviewDoc.type === 'sale') {
         renderSaleInvoiceArea(currentPreviewDoc.data, fmt);
       }
+      requestAnimationFrame(updatePrintPageStyle);
     }
 
     function renderSaleInvoiceArea(sale, fmt) {
       const area = document.getElementById('invoice-print-area');
       if (!area) return;
       if (fmt === 'struk') {
-        area.className = 'struk-mode bg-white border border-slate-300 shadow-sm p-5 w-[300px] text-slate-900 font-mono text-[11px]';
+        const is58 = currentStrukWidthMm === 58;
+        area.style.setProperty('--struk-width', `${currentStrukWidthMm}mm`);
+        area.className = is58
+          ? 'struk-mode bg-white border border-slate-300 shadow-sm p-3.5 w-[220px] text-slate-900 font-mono text-[10px] leading-snug'
+          : 'struk-mode bg-white border border-slate-300 shadow-sm p-5 w-[302px] text-slate-900 font-mono text-[11px] leading-snug';
         area.innerHTML = `
           <div class="text-center border-b border-dashed border-slate-400 pb-3 mb-3">
-            <div class="font-extrabold text-sm">OKY GYPSUM</div>
-            <div class="text-[10px]">Specialist Interior</div>
-            <div class="text-[10px] text-slate-500 mt-1">${escapeHtml(sale.id)} • ${formatDateID(sale.date)} ${escapeHtml(sale.time || '')}</div>
+            <div class="font-extrabold ${is58 ? 'text-xs' : 'text-sm'}">OKY GYPSUM</div>
+            <div class="${is58 ? 'text-[9px]' : 'text-[10px]'}">Specialist Interior</div>
+            <div class="${is58 ? 'text-[9px]' : 'text-[10px]'} text-slate-500 mt-1">${escapeHtml(sale.id)} • ${formatDateID(sale.date)} ${escapeHtml(sale.time || '')}</div>
           </div>
-          <div class="space-y-0.5 mb-3 text-[10px]">
+          <div class="space-y-0.5 mb-3 ${is58 ? 'text-[9px]' : 'text-[10px]'}">
             <div>Pelanggan: ${escapeHtml(sale.customer)}</div>
             <div>Kasir: ${escapeHtml(sale.cashierName || '-')}</div>
             <div>Bayar: ${escapeHtml(sale.method)}</div>
@@ -5093,19 +5470,19 @@
             ${(sale.items || []).map(i => `
               <div>
                 <div class="font-bold">${escapeHtml(i.name)}</div>
-                <div class="flex justify-between"><span>${i.qty} x ${formatIDR(i.price)}</span><span>${formatIDR(i.qty * i.price)}</span></div>
+                <div class="flex justify-between gap-2"><span>${i.qty} x ${formatIDR(i.price)}</span><span class="shrink-0">${formatIDR(i.qty * i.price)}</span></div>
               </div>
             `).join('')}
           </div>
-          <div class="space-y-1 text-[11px]">
-            <div class="flex justify-between"><span>Subtotal</span><span>${formatIDR(sale.subtotal)}</span></div>
-            ${sale.discount > 0 ? `<div class="flex justify-between"><span>Diskon</span><span>-${formatIDR(sale.discount)}</span></div>` : ''}
-            ${sale.tax > 0 ? `<div class="flex justify-between"><span>PPN 11%</span><span>${formatIDR(sale.tax)}</span></div>` : ''}
-            <div class="flex justify-between font-extrabold text-xs border-t border-dashed border-slate-400 pt-1"><span>TOTAL</span><span>${formatIDR(sale.total)}</span></div>
-            <div class="flex justify-between"><span>Dibayar</span><span>${formatIDR(sale.paidAmount)}</span></div>
-            ${sale.remainingDebt > 0 ? `<div class="flex justify-between font-bold"><span>Sisa Piutang</span><span>${formatIDR(sale.remainingDebt)}</span></div>` : `<div class="flex justify-between"><span>Kembalian</span><span>${formatIDR(sale.change || 0)}</span></div>`}
+          <div class="space-y-1 ${is58 ? 'text-[10px]' : 'text-[11px]'}">
+            <div class="flex justify-between gap-2"><span>Subtotal</span><span>${formatIDR(sale.subtotal)}</span></div>
+            ${sale.discount > 0 ? `<div class="flex justify-between gap-2"><span>Diskon</span><span>-${formatIDR(sale.discount)}</span></div>` : ''}
+            ${sale.tax > 0 ? `<div class="flex justify-between gap-2"><span>PPN 11%</span><span>${formatIDR(sale.tax)}</span></div>` : ''}
+            <div class="flex justify-between gap-2 font-extrabold ${is58 ? 'text-[11px]' : 'text-xs'} border-t border-dashed border-slate-400 pt-1"><span>TOTAL</span><span>${formatIDR(sale.total)}</span></div>
+            <div class="flex justify-between gap-2"><span>Dibayar</span><span>${formatIDR(sale.paidAmount)}</span></div>
+            ${sale.remainingDebt > 0 ? `<div class="flex justify-between gap-2 font-bold"><span>Sisa Piutang</span><span>${formatIDR(sale.remainingDebt)}</span></div>` : `<div class="flex justify-between gap-2"><span>Kembalian</span><span>${formatIDR(sale.change || 0)}</span></div>`}
           </div>
-          <div class="text-center text-[10px] mt-4 pt-2 border-t border-dashed border-slate-400">Terima kasih atas kepercayaan Anda!</div>
+          <div class="text-center ${is58 ? 'text-[9px]' : 'text-[10px]'} mt-4 pt-2 border-t border-dashed border-slate-400">Terima kasih atas kepercayaan Anda!</div>
         `;
         return;
       }
@@ -5185,6 +5562,8 @@
       currentPreviewDoc = { type: 'production', data: rec };
       document.getElementById('invoice-modal-title').textContent = `Bukti Produksi ${rec.id}`;
       document.getElementById('inv-format-switcher').classList.add('hidden');
+      updateStrukControlsUI(false);
+      updatePrintPageStyle();
       const area = document.getElementById('invoice-print-area');
       area.className = 'bg-white border border-slate-300 shadow-sm p-6 sm:p-9 min-w-[680px] sm:min-w-0 w-full max-w-[210mm] text-slate-900 text-xs';
       area.innerHTML = `
@@ -5210,6 +5589,8 @@
       currentPreviewDoc = { type: 'piecework', data: pw };
       document.getElementById('invoice-modal-title').textContent = `Slip Gaji ${pw.id}`;
       document.getElementById('inv-format-switcher').classList.add('hidden');
+      updateStrukControlsUI(false);
+      updatePrintPageStyle();
       const area = document.getElementById('invoice-print-area');
       area.className = 'bg-white border border-slate-300 shadow-sm p-6 sm:p-9 min-w-[680px] sm:min-w-0 w-full max-w-[210mm] text-slate-900 text-xs';
       area.innerHTML = `
@@ -5240,6 +5621,8 @@
       currentPreviewDoc = { type: 'report', data: list };
       document.getElementById('invoice-modal-title').textContent = `Laporan Penjualan - ${periodLabel}`;
       document.getElementById('inv-format-switcher').classList.add('hidden');
+      updateStrukControlsUI(false);
+      updatePrintPageStyle();
       const area = document.getElementById('invoice-print-area');
       area.className = 'bg-white border border-slate-300 shadow-sm p-6 sm:p-9 min-w-[680px] sm:min-w-0 w-full max-w-[210mm] text-slate-900 text-xs';
       area.innerHTML = `
@@ -6069,6 +6452,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       try {
         setupDynamicManifest();
+        currentStrukWidthMm = Number(safeStorageGet(STRUK_WIDTH_KEY)) === 58 ? 58 : 80;
         appState = loadLocalState();
         knownSaleIds = new Set((appState.sales || []).map(s => s.id));
 
