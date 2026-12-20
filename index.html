@@ -1010,6 +1010,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Gudang &amp; Produksi</h2>
           <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openMaterialModal()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-200 text-xs font-bold">
+              Bahan &amp; HPP
+            </button>
             <button type="button" onclick="openProductionModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-2xs">
               + Input Produksi
             </button>
@@ -1988,6 +1991,12 @@
           </div>
         </div>
 
+        <div>
+          <label for="prd-upah" class="block font-semibold text-slate-700 mb-1">Bagian Upah Tukang dalam HPP / Btg (Rp)</label>
+          <input type="number" id="prd-upah" min="0" value="3000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs">
+          <p class="mt-1 text-[11px] text-slate-400">HPP / Btg di bawah sudah termasuk upah ini (tarif borongan). Upah dicatat sebagai utang upah, lunas saat slip borongan dibuat.</p>
+        </div>
+
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="font-bold text-slate-800">Daftar Jenis Lis Gypsum yang Diproduksi</span>
@@ -1998,7 +2007,7 @@
           <div class="hidden sm:grid grid-cols-12 gap-2 px-2 text-[10px] font-bold uppercase text-slate-400">
             <div class="col-span-6">Jenis Lis / Beading</div>
             <div class="col-span-2 text-center">Jml (Btg)</div>
-            <div class="col-span-3 text-right">HPP / Btg (Rp)</div>
+            <div class="col-span-3 text-right">HPP / Btg (bahan + upah)</div>
             <div class="col-span-1 text-center">Hapus</div>
           </div>
           <div id="prd-items-container" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
@@ -2022,6 +2031,46 @@
         <div class="pt-3 flex flex-wrap justify-end gap-2 border-t border-slate-100">
           <button type="button" onclick="closeModal('production-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">Batal</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">Simpan Semua &amp; Cetak 1 Bukti</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Bahan Baku & Resep HPP (Tepung + Majun) -->
+  <div id="material-modal" hidden="" style="display: none;" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full shadow-xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0 bg-slate-900 text-white">
+        <h3 class="font-bold text-base">Bahan Baku &amp; Hitung HPP</h3>
+        <button type="button" onclick="closeModal('material-modal')" class="text-slate-300 hover:text-white p-1">✕</button>
+      </div>
+      <form onsubmit="saveMaterials(event)" class="p-5 space-y-3.5 overflow-y-auto text-xs">
+        <p class="text-slate-500 leading-relaxed">HPP dihitung dari <b>tepung</b> dan <b>serat majun</b> saja, ditambah upah tukang. Bahan pendukung lain diabaikan. Majun dihitung per sak tepung (1 bal majun cukup untuk banyak sak), jadi tiap produk cukup isi <b>berapa batang jadi dari 1 sak tepung</b>.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="mat-tepung" class="block font-semibold text-slate-700 mb-1">Harga 1 sak tepung (Rp)</label>
+            <input type="number" id="mat-tepung" min="0" oninput="recalcMaterialPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs">
+          </div>
+          <div>
+            <label for="mat-majun" class="block font-semibold text-slate-700 mb-1">Harga 1 bal majun (Rp)</label>
+            <input type="number" id="mat-majun" min="0" oninput="recalcMaterialPreview()" placeholder="Isi harga per bal" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs">
+          </div>
+          <div>
+            <label for="mat-majun-sak" class="block font-semibold text-slate-700 mb-1">1 bal majun cukup untuk (sak tepung)</label>
+            <input type="number" id="mat-majun-sak" min="1" oninput="recalcMaterialPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs">
+          </div>
+          <div>
+            <label for="mat-upah" class="block font-semibold text-slate-700 mb-1">Upah tukang / btg (Rp)</label>
+            <input type="number" id="mat-upah" min="0" oninput="recalcMaterialPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm sm:text-xs">
+          </div>
+        </div>
+        <div id="mat-rows" class="space-y-2 max-h-[46vh] overflow-y-auto pr-0.5"></div>
+        <label class="flex items-start gap-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+          <input type="checkbox" id="mat-apply-stock" class="mt-0.5">
+          <span>Terapkan juga ke HPP stok yang ada sekarang (nilai persediaan disesuaikan dan dicatat di jurnal). Kalau tidak dicentang, HPP baru berlaku untuk produksi berikutnya.</span>
+        </label>
+        <div class="pt-3 flex flex-wrap justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('material-modal')" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">Simpan</button>
         </div>
       </form>
     </div>
@@ -2606,6 +2655,7 @@
       { code: '1103', name: 'Persediaan Barang Gypsum', type: 'Asset', normal: 'Debit' },
       { code: '1104', name: 'Piutang Usaha Pelanggan', type: 'Asset', normal: 'Debit' },
       { code: '2101', name: 'Utang PPN / Pajak', type: 'Liability', normal: 'Credit' },
+      { code: '2102', name: 'Utang Upah Tukang (masuk HPP)', type: 'Liability', normal: 'Credit' },
       { code: '3101', name: 'Modal Pemilik OKY GYPSUM', type: 'Equity', normal: 'Credit' },
       { code: '4101', name: 'Pendapatan Penjualan Lis Gypsum', type: 'Revenue', normal: 'Credit' },
       { code: '4102', name: 'Potongan / Diskon Penjualan', type: 'Revenue', normal: 'Debit' },
@@ -3101,6 +3151,7 @@
         pieceworks: Array.isArray(raw.pieceworks) ? raw.pieceworks : [],
         journals: Array.isArray(raw.journals) ? raw.journals : [],
         notifications: Array.isArray(raw.notifications) ? raw.notifications : [],
+        materials: (raw.materials && typeof raw.materials === 'object') ? raw.materials : { tepungPrice: 45000, majunPrice: 0, upah: 3000 },
         updatedAt: Number(raw.updatedAt) || Date.now(),
         updatedByDevice: raw.updatedByDevice || CURRENT_DEVICE_ID
       };
@@ -3926,7 +3977,7 @@
       // Kurangi stok gudang
       sale.items.forEach(item => {
         const prod = appState.products.find(p => p.id === item.productId);
-        if (prod) prod.stock = Math.max(0, (Number(prod.stock) || 0) - item.qty);
+        if (prod) prod.stock = (Number(prod.stock) || 0) - item.qty; // boleh minus (jual dulu, produksi menyusul) agar sinkron dengan jurnal persediaan
       });
 
       appState.sales.unshift(sale);
@@ -4021,6 +4072,22 @@
       const stock = Math.max(0, parseInt(document.getElementById('prod-stock').value, 10) || 0);
       const minStock = Math.max(0, parseInt(document.getElementById('prod-min-stock').value, 10) || 0);
 
+      const oldProd = id ? appState.products.find(p => p.id === id) : null;
+      const oldVal = oldProd ? (Number(oldProd.stock) || 0) * (Number(oldProd.cost) || 0) : 0;
+      const adjDelta = Math.round((stock * cost) - oldVal);
+      if (adjDelta !== 0) {
+        const adjId = genId('ADJ');
+        appState.journals.push({
+          id: 'JRN-' + adjId,
+          date: todayISO(),
+          description: `Penyesuaian persediaan ${name} (ubah stok/HPP manual)`,
+          refType: 'stock_adjustment',
+          refId: adjId,
+          lines: adjDelta > 0
+            ? [{ accountCode: '1103', debit: adjDelta, credit: 0 }, { accountCode: '3101', debit: 0, credit: adjDelta }]
+            : [{ accountCode: '5101', debit: -adjDelta, credit: 0 }, { accountCode: '1103', debit: 0, credit: -adjDelta }]
+        });
+      }
       if (id) {
         const idx = appState.products.findIndex(p => p.id === id);
         if (idx !== -1) {
@@ -4048,7 +4115,113 @@
       });
     }
 
+    // ==================== BAHAN BAKU & RESEP HPP (TEPUNG + MAJUN) ====================
+    function getMaterials() {
+      const m = appState.materials || {};
+      return {
+        tepungPrice: Number(m.tepungPrice) || 45000,
+        majunPrice: Number(m.majunPrice) || 0,
+        majunSak: Number(m.majunSak) || 100,
+        upah: m.upah === undefined ? 3000 : (Number(m.upah) || 0)
+      };
+    }
+
+    function calcRecipe(m, tBtg) {
+      tBtg = Number(tBtg) || 0;
+      if (tBtg <= 0) return null;
+      const tepung = m.tepungPrice / tBtg;
+      const majun = (m.majunPrice / (m.majunSak || 100)) / tBtg; // majun dibagi rata per sak tepung
+      return { tepung, majun, upah: m.upah, total: Math.round(tepung + majun + m.upah) };
+    }
+
+    function getRecipeCost(p) {
+      const r = calcRecipe(getMaterials(), p.tepungBtg);
+      return r ? r.total : null;
+    }
+
+    function postStockAdjustment(desc, delta) {
+      delta = Math.round(delta);
+      if (delta === 0) return;
+      const adjId = genId('ADJ');
+      appState.journals.push({
+        id: 'JRN-' + adjId,
+        date: todayISO(),
+        description: desc,
+        refType: 'stock_adjustment',
+        refId: adjId,
+        lines: delta > 0
+          ? [{ accountCode: '1103', debit: delta, credit: 0 }, { accountCode: '3101', debit: 0, credit: delta }]
+          : [{ accountCode: '5101', debit: -delta, credit: 0 }, { accountCode: '1103', debit: 0, credit: -delta }]
+      });
+    }
+
+    function readMaterialGlobals() {
+      return {
+        tepungPrice: Math.max(0, Number(document.getElementById('mat-tepung').value) || 0),
+        majunPrice: Math.max(0, Number(document.getElementById('mat-majun').value) || 0),
+        majunSak: Math.max(1, Number(document.getElementById('mat-majun-sak').value) || 100),
+        upah: Math.max(0, Number(document.getElementById('mat-upah').value) || 0)
+      };
+    }
+
+    function openMaterialModal() {
+      const m = getMaterials();
+      document.getElementById('mat-tepung').value = m.tepungPrice;
+      document.getElementById('mat-majun').value = m.majunPrice || '';
+      document.getElementById('mat-majun-sak').value = m.majunSak;
+      document.getElementById('mat-upah').value = m.upah;
+      document.getElementById('mat-apply-stock').checked = false;
+      document.getElementById('mat-rows').innerHTML = (appState.products || []).map(p => `
+        <div class="mat-row p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5" data-id="${escapeHtml(p.id)}">
+          <div class="font-bold text-slate-900">${escapeHtml(p.name)}</div>
+          <div class="grid grid-cols-1 gap-2">
+            <input type="number" min="0" step="any" value="${Number(p.tepungBtg) || ''}" placeholder="Berapa batang jadi dari 1 sak tepung?" oninput="recalcMaterialPreview()" class="mat-t w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs">
+          </div>
+          <div class="mat-prev text-[11px] text-slate-500"></div>
+        </div>`).join('');
+      recalcMaterialPreview();
+      openModal('material-modal');
+    }
+
+    function recalcMaterialPreview() {
+      const m = readMaterialGlobals();
+      document.querySelectorAll('#mat-rows .mat-row').forEach(row => {
+        const r = calcRecipe(m, row.querySelector('.mat-t').value);
+        row.querySelector('.mat-prev').innerHTML = r
+          ? `HPP/btg: <b class="text-slate-900">${formatIDR(r.total)}</b> = tepung ${formatIDR(Math.round(r.tepung))} + majun ${formatIDR(Math.round(r.majun))} + upah ${formatIDR(r.upah)}`
+          : 'Kosong = HPP produk ini tidak diubah';
+      });
+    }
+
+    function saveMaterials(event) {
+      event.preventDefault();
+      const m = readMaterialGlobals();
+      if (m.tepungPrice <= 0) {
+        showToast('Harga 1 sak tepung harus diisi.', 'warning');
+        return;
+      }
+      const applyStock = document.getElementById('mat-apply-stock').checked;
+      appState.materials = m;
+      let delta = 0;
+      document.querySelectorAll('#mat-rows .mat-row').forEach(row => {
+        const p = appState.products.find(x => x.id === row.dataset.id);
+        if (!p) return;
+        p.tepungBtg = Math.max(0, Number(row.querySelector('.mat-t').value) || 0);
+        const r = calcRecipe(m, p.tepungBtg);
+        if (applyStock && r) {
+          delta += (Number(p.stock) || 0) * (r.total - (Number(p.cost) || 0));
+          p.cost = r.total;
+        }
+      });
+      postStockAdjustment('Penyesuaian persediaan (HPP baru dari tepung & majun)', delta);
+      saveState();
+      closeModal('material-modal');
+      refreshAllUI();
+      showToast('Resep bahan disimpan. Input produksi berikutnya otomatis memakai HPP ini.', 'success');
+    }
+
     function openProductionModal() {
+      document.getElementById('prd-upah').value = getMaterials().upah;
       document.getElementById('prd-date').value = todayISO();
       document.getElementById('prd-note').value = '';
       const container = document.getElementById('prd-items-container');
@@ -4063,7 +4236,7 @@
       const first = appState.products[0];
       const row = document.createElement('div');
       row.className = 'prd-row grid grid-cols-1 sm:grid-cols-12 gap-2 p-2.5 sm:p-2 rounded-xl bg-slate-50 border border-slate-200 items-center';
-      const opts = appState.products.map(p => `<option value="${escapeHtml(p.id)}" data-cost="${p.cost}">${escapeHtml(p.name)} (Stok: ${p.stock})</option>`).join('');
+      const opts = appState.products.map(p => `<option value="${escapeHtml(p.id)}" data-cost="${getRecipeCost(p) ?? p.cost}">${escapeHtml(p.name)} (Stok: ${p.stock})</option>`).join('');
       row.innerHTML = `
         <div class="sm:col-span-6">
           <select class="prd-row-prod w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" onchange="onProductionProductChange(this)">${opts}</select>
@@ -4073,7 +4246,7 @@
             <input type="number" min="1" value="20" oninput="recalcProductionSummary()" class="prd-row-qty w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-center" placeholder="Qty">
           </div>
           <div class="col-span-6 sm:col-span-3">
-            <input type="number" min="0" value="${first.cost}" oninput="recalcProductionSummary()" class="prd-row-cost w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-right" placeholder="HPP">
+            <input type="number" min="0" value="${getRecipeCost(first) ?? first.cost}" oninput="recalcProductionSummary()" class="prd-row-cost w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-right" placeholder="HPP">
           </div>
           <div class="col-span-2 sm:col-span-1 flex justify-center">
             <button type="button" onclick="removeProductionItemRow(this)" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold">✕</button>
@@ -4149,12 +4322,21 @@
       items.forEach(i => {
         const prod = appState.products.find(p => p.id === i.productId);
         if (prod) {
-          prod.stock = (Number(prod.stock) || 0) + i.qty;
-          prod.cost = i.cost;
+          const oldQty = Number(prod.stock) || 0;
+          const oldCost = Number(prod.cost) || 0;
+          const newQty = oldQty + i.qty;
+          // HPP rata-rata tertimbang: (stok lama x HPP lama + hasil baru x HPP baru) / total stok
+          prod.cost = oldQty > 0
+            ? Math.round((((oldQty * oldCost) + (i.qty * i.cost)) / newQty) * 100) / 100
+            : i.cost;
+          prod.stock = newQty;
         }
       });
 
-      const record = { id: recId, date, sourceAccount, note, items, totalQty, totalCost, createdBy: getActiveCashier().name };
+      const upahPerBtg = Math.max(0, Number(document.getElementById('prd-upah')?.value) || 0);
+      const totalUpah = items.reduce((s, i) => s + Math.min(i.cost, upahPerBtg) * i.qty, 0);
+      const totalBahan = totalCost - totalUpah;
+      const record = { id: recId, date, sourceAccount, note, items, totalQty, totalCost, upahPerBtg, totalUpah, createdBy: getActiveCashier().name };
       appState.productions.unshift(record);
 
       appState.journals.push({
@@ -4165,7 +4347,8 @@
         refId: recId,
         lines: [
           { accountCode: '1103', debit: totalCost, credit: 0 },
-          { accountCode: sourceAccount, debit: 0, credit: totalCost }
+          ...(totalBahan > 0 ? [{ accountCode: sourceAccount, debit: 0, credit: totalBahan }] : []),
+          ...(totalUpah > 0 ? [{ accountCode: '2102', debit: 0, credit: totalUpah }] : [])
         ]
       });
 
@@ -4410,7 +4593,7 @@
         refType: 'piecework',
         refId: pwId,
         lines: [
-          { accountCode: '5201', debit: total, credit: 0 },
+          { accountCode: prod ? '2102' : '5201', debit: total, credit: 0 },
           { accountCode, debit: 0, credit: total }
         ]
       });
