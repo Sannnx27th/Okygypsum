@@ -698,7 +698,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white p-4 rounded-2xl border border-slate-200/70">
             <div>
               <h3 class="font-bold text-slate-900 text-sm">Pengeluaran Modal (Bahan Pendukung)</h3>
-              <p class="text-[11px] text-slate-500 mt-0.5">Pembelian semen, minyak, tali rafia, dll otomatis memotong <strong>Dana Modal 60%</strong>. Untung bersih <strong>40%</strong> tetap utuh.</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Catat pengeluaran dari <strong>Dana Modal 60%</strong> atau <strong>Dana Keuntungan 40%</strong> secara terpisah.</p>
             </div>
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
               <button type="button" onclick="exportExpensesExcel()" class="h-9 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs transition-colors active:scale-[0.98]">
@@ -713,19 +713,12 @@
           </div>
 
           <!-- Ringkasan Dana Modal & Filter -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-200/80">
-              <div class="text-[10px] font-bold uppercase text-emerald-700">Untung Bersih 40% (Aman)</div>
-              <div id="exp-sum-profit40" class="text-lg font-extrabold text-emerald-800 mt-1">Rp 0</div>
-            </div>
-            <div class="bg-rose-50 rounded-2xl p-3.5 border border-rose-200/80">
-              <div class="text-[10px] font-bold uppercase text-rose-700">Total Pengeluaran</div>
-              <div id="exp-sum-total" class="text-lg font-extrabold text-rose-700 mt-1">Rp 0</div>
-            </div>
-            <div class="bg-sky-50 rounded-2xl p-3.5 border border-sky-200/80">
-              <div class="text-[10px] font-bold uppercase text-sky-700">Sisa Dana Modal 60%</div>
-              <div id="exp-sum-remain" class="text-lg font-extrabold text-sky-900 mt-1">Rp 0</div>
-            </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
+            <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-200/80"><div class="text-[10px] font-bold uppercase text-emerald-700">Total Keuntungan 40%</div><div id="exp-sum-profit40" class="text-lg font-extrabold text-emerald-800 mt-1">Rp 0</div></div>
+            <div class="bg-amber-50 rounded-2xl p-3.5 border border-amber-200/80"><div class="text-[10px] font-bold uppercase text-amber-700">Keuntungan Digunakan</div><div id="exp-sum-profit-used" class="text-lg font-extrabold text-amber-800 mt-1">Rp 0</div></div>
+            <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-200/80"><div class="text-[10px] font-bold uppercase text-emerald-700">Sisa Keuntungan</div><div id="exp-sum-profit-remain" class="text-lg font-extrabold text-emerald-900 mt-1">Rp 0</div></div>
+            <div class="bg-rose-50 rounded-2xl p-3.5 border border-rose-200/80"><div class="text-[10px] font-bold uppercase text-rose-700">Pengeluaran Modal</div><div id="exp-sum-total" class="text-lg font-extrabold text-rose-700 mt-1">Rp 0</div></div>
+            <div class="bg-sky-50 rounded-2xl p-3.5 border border-sky-200/80"><div class="text-[10px] font-bold uppercase text-sky-700">Sisa Dana Modal 60%</div><div id="exp-sum-remain" class="text-lg font-extrabold text-sky-900 mt-1">Rp 0</div></div>
           </div>
 
           <div class="bg-white rounded-2xl p-3.5 border border-slate-200/70 flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
@@ -1589,7 +1582,7 @@
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
         <div>
           <h3 id="expense-modal-title" class="font-bold text-slate-900 text-sm">Input Pengeluaran Modal</h3>
-          <p class="text-[11px] text-slate-500">Memotong Dana Modal 60% • Untung 40% tetap utuh</p>
+          <p class="text-[11px] text-slate-500">Pilih sumber dana: Modal 60% atau Keuntungan 40%</p>
         </div>
         <button type="button" onclick="closeModal('expense-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-500">✕</button>
       </div>
@@ -1628,6 +1621,13 @@
         <div>
           <label class="block font-bold text-slate-600 mb-1">Keterangan Pembelian</label>
           <input type="text" id="exp-desc" required placeholder="Misal: Beli 1 sak semen + minyak cetakan" class="w-full h-9 px-3 rounded-xl border border-slate-200 bg-slate-50">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-600 mb-1">Sumber Dana</label>
+          <select id="exp-fund-source" onchange="updateExpenseModalPreview()" class="w-full h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 font-bold">
+            <option value="modal">Dana Modal (60%)</option>
+            <option value="profit">Dana Keuntungan (40%)</option>
+          </select>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -1693,6 +1693,9 @@
   </div>
 
   <!-- ==================== SCRIPT UTAMA ==================== -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
     const LOCAL_STORAGE_KEY = 'oky_gypsum_pos_state_v1';
     const STORE_CODE_KEY = 'oky_gypsum_store_code_v1';
@@ -2414,52 +2417,22 @@
       const inflows = [];
       (appState.sales || []).forEach(s => {
         const payments = Array.isArray(s.payments) ? s.payments : [];
-        const sumPayments = payments.reduce((a, p) => a + (Number(p.amount) || 0), 0);
-        const totalPaid = Number(s.paidAmount) || 0;
-        const initialPaid = Math.max(0, totalPaid - sumPayments);
-        if (initialPaid > 0 && matchesPeriod(s.date, period)) {
-          const profit40 = Math.round(initialPaid * 0.4);
-          inflows.push({
-            date: s.date,
-            time: s.time || '',
-            ref: s.id,
-            label: s.customer || 'Umum',
-            type: s.method === 'Tempo / Piutang' ? 'DP Tempo' : s.method,
-            amount: initialPaid,
-            profit40,
-            modal60: initialPaid - profit40
-          });
+        const sumPayments = payments.reduce((a,p)=>a+(Number(p.amount)||0),0);
+        const initialPaid = Math.max(0,(Number(s.paidAmount)||0)-sumPayments);
+        if (initialPaid>0 && matchesPeriod(s.date,period)) {
+          const p40=Math.round(initialPaid*0.4);
+          inflows.push({date:s.date,time:s.time||'',ref:s.id,label:s.customer||'Umum',type:s.method==='Tempo / Piutang'?'DP Tempo':s.method,amount:initialPaid,profit40:p40,modal60:initialPaid-p40});
         }
-        payments.forEach(p => {
-          const amt = Number(p.amount) || 0;
-          if (amt > 0 && matchesPeriod(p.date, period)) {
-            const profit40 = Math.round(amt * 0.4);
-            inflows.push({
-              date: p.date,
-              time: p.time || '',
-              ref: s.id,
-              label: s.customer || 'Umum',
-              type: 'Pelunasan',
-              amount: amt,
-              profit40,
-              modal60: amt - profit40
-            });
-          }
-        });
+        payments.forEach(p=>{const amt=Number(p.amount)||0;if(amt>0&&matchesPeriod(p.date,period)){const p40=Math.round(amt*0.4);inflows.push({date:p.date,time:p.time||'',ref:s.id,label:s.customer||'Umum',type:'Pelunasan',amount:amt,profit40:p40,modal60:amt-p40});}});
       });
-
-      inflows.sort((a, b) => String(b.date + (b.time || '')).localeCompare(String(a.date + (a.time || ''))));
-
-      const totalIncomeIn = inflows.reduce((a, x) => a + x.amount, 0);
-      const profit40 = Math.round(totalIncomeIn * 0.4);
-      const modal60 = totalIncomeIn - profit40;
-
-      const filteredExpenses = (appState.expenses || []).filter(ex => matchesPeriod(ex.date, period));
-      const totalExpenses = filteredExpenses.reduce((a, x) => a + (Number(x.amount) || 0), 0);
-      const remainingModal = modal60 - totalExpenses;
-      const usedPctOfModal = modal60 > 0 ? Math.round((totalExpenses / modal60) * 100) : (totalExpenses > 0 ? 100 : 0);
-
-      return { inflows, totalIncomeIn, profit40, modal60, totalExpenses, remainingModal, usedPctOfModal };
+      inflows.sort((a,b)=>String(b.date+(b.time||'')).localeCompare(String(a.date+(a.time||''))));
+      const totalIncomeIn=inflows.reduce((a,x)=>a+x.amount,0), profit40=Math.round(totalIncomeIn*0.4), modal60=totalIncomeIn-profit40;
+      const expenses=(appState.expenses||[]).filter(ex=>matchesPeriod(ex.date,period));
+      const modalExpenses=expenses.filter(ex=>(ex.fundSource||'modal')==='modal').reduce((a,x)=>a+(Number(x.amount)||0),0);
+      const profitExpenses=expenses.filter(ex=>ex.fundSource==='profit').reduce((a,x)=>a+(Number(x.amount)||0),0);
+      const totalExpenses=modalExpenses+profitExpenses, remainingModal=modal60-modalExpenses, remainingProfit=profit40-profitExpenses;
+      const usedPctOfModal=modal60>0?Math.round(modalExpenses/modal60*100):(modalExpenses>0?100:0);
+      return {inflows,totalIncomeIn,profit40,modal60,totalExpenses,modalExpenses,profitExpenses,remainingModal,remainingProfit,usedPctOfModal};
     }
 
     // ==================== MODALS & NAVIGATION ====================
@@ -2736,7 +2709,7 @@
       document.getElementById('alloc-income-tx').textContent = `${alloc.inflows.length} transaksi masuk`;
       document.getElementById('alloc-profit-40').textContent = formatIDR(alloc.profit40);
       document.getElementById('alloc-modal-60').textContent = formatIDR(alloc.modal60);
-      document.getElementById('alloc-expenses-sum').textContent = `Terpakai: ${formatIDR(alloc.totalExpenses)}`;
+      document.getElementById('alloc-expenses-sum').textContent = `Modal terpakai: ${formatIDR(alloc.modalExpenses)} • Untung digunakan: ${formatIDR(alloc.profitExpenses)}`;
       document.getElementById('alloc-remaining-modal').textContent = formatIDR(alloc.remainingModal);
       document.getElementById('alloc-usage-label').textContent = `Terpakai ${alloc.usedPctOfModal}% dari dana modal`;
       document.getElementById('alloc-bar-pct').textContent = `${alloc.usedPctOfModal}%`;
@@ -3681,7 +3654,9 @@
 
       const alloc = computeProfitModalAllocation(period);
       document.getElementById('exp-sum-profit40').textContent = formatIDR(alloc.profit40);
-      document.getElementById('exp-sum-total').textContent = formatIDR(alloc.totalExpenses);
+      document.getElementById('exp-sum-total').textContent = formatIDR(alloc.modalExpenses);
+      document.getElementById('exp-sum-profit-used').textContent = formatIDR(alloc.profitExpenses);
+      document.getElementById('exp-sum-profit-remain').textContent = formatIDR(alloc.remainingProfit);
       const remEl = document.getElementById('exp-sum-remain');
       remEl.textContent = formatIDR(alloc.remainingModal);
       remEl.className = `text-lg font-extrabold mt-1 ${alloc.remainingModal < 0 ? 'text-rose-700' : 'text-sky-900'}`;
@@ -3738,6 +3713,7 @@
       document.getElementById('exp-desc').value = ex ? ex.description : '';
       document.getElementById('exp-amount').value = ex ? ex.amount : '';
       document.getElementById('exp-account').value = ex ? ex.accountCode : '1101';
+      document.getElementById('exp-fund-source').value = ex ? (ex.fundSource || 'modal') : 'modal';
       document.getElementById('exp-note').value = ex ? (ex.note || '') : '';
       updateExpenseModalPreview();
       openModal('expense-modal');
@@ -3753,15 +3729,18 @@
     function updateExpenseModalPreview() {
       const editId = document.getElementById('exp-edit-id').value;
       const existing = editId ? appState.expenses.find(x => x.id === editId) : null;
-      const existingAmt = existing ? Number(existing.amount) || 0 : 0;
+      const fundSource = document.getElementById('exp-fund-source')?.value || 'modal';
+      const existingAmt = existing && (existing.fundSource || 'modal') === fundSource ? Number(existing.amount)||0 : 0;
       const alloc = computeProfitModalAllocation('all');
-      const currRemain = alloc.remainingModal + existingAmt;
+      const currRemain = (fundSource === 'profit' ? alloc.remainingProfit : alloc.remainingModal) + existingAmt;
       const amt = Math.max(0, Number(document.getElementById('exp-amount').value) || 0);
       const afterRemain = currRemain - amt;
       document.getElementById('exp-modal-curr-remain').textContent = formatIDR(currRemain);
       const afterEl = document.getElementById('exp-modal-after-remain');
       afterEl.textContent = formatIDR(afterRemain);
       afterEl.className = afterRemain < 0 ? 'text-rose-600' : 'text-sky-800';
+      const info = document.querySelector('#expense-modal .bg-sky-50');
+      if (info && info.firstElementChild) info.firstElementChild.firstElementChild.textContent = fundSource === 'profit' ? 'Sisa Keuntungan 40% Saat Ini' : 'Sisa Modal 60% Saat Ini';
     }
 
     function saveExpense(ev) {
@@ -3772,12 +3751,13 @@
       const description = document.getElementById('exp-desc').value.trim();
       const amount = Math.max(1, Number(document.getElementById('exp-amount').value) || 0);
       const accountCode = document.getElementById('exp-account').value || '1101';
+      const fundSource = document.getElementById('exp-fund-source').value || 'modal';
       const note = document.getElementById('exp-note').value.trim();
 
       if (editId) {
         const ex = appState.expenses.find(x => x.id === editId);
         if (!ex) return;
-        Object.assign(ex, { date, category, description, amount, accountCode, note });
+        Object.assign(ex, { date, category, description, amount, accountCode, note, fundSource });
         appState.journals = appState.journals.filter(j => j.id !== `JRN-EXP-${editId}` && j.refId !== editId);
         appState.journals.push({
           id: `JRN-EXP-${editId}`,
@@ -3792,7 +3772,7 @@
         showToast(`Pengeluaran ${editId} diperbarui.`, 'success');
       } else {
         const id = 'EXP-' + String(Date.now()).slice(-6);
-        appState.expenses.unshift({ id, date, category, description, amount, accountCode, note });
+        appState.expenses.unshift({ id, date, category, description, amount, accountCode, note, fundSource });
         appState.journals.push({
           id: `JRN-EXP-${id}`,
           date,
@@ -3803,7 +3783,7 @@
             { accountCode, debit: 0, credit: amount }
           ]
         });
-        showToast(`Pengeluaran ${formatIDR(amount)} dicatat (memotong Dana Modal 60%).`, 'success');
+        showToast(`Pengeluaran ${formatIDR(amount)} dicatat dari ${fundSource === 'profit' ? 'Dana Keuntungan 40%' : 'Dana Modal 60%'}.`, 'success');
       }
       saveState();
       closeModal('expense-modal');
@@ -5794,8 +5774,8 @@
     }
 
     function setSyncStatusUI(mode, label) {
-      const color = mode === 'cloud' ? 'bg-sky-400' : (mode === 'error' ? 'bg-rose-500' : 'bg-emerald-400');
-      const textCol = mode === 'cloud' ? 'text-sky-400' : (mode === 'error' ? 'text-rose-400' : 'text-emerald-400');
+      const color = mode === 'cloud' ? 'bg-emerald-400' : (mode === 'error' ? 'bg-rose-500' : (mode === 'offline' ? 'bg-amber-400' : 'bg-sky-400'));
+      const textCol = mode === 'cloud' ? 'text-emerald-400' : (mode === 'error' ? 'text-rose-400' : (mode === 'offline' ? 'text-amber-400' : 'text-sky-400'));
       const sDot = document.getElementById('sidebar-sync-dot');
       const mDot = document.getElementById('mobile-sync-dot');
       const sLbl = document.getElementById('sidebar-sync-label');
@@ -5805,13 +5785,13 @@
       if (sLbl) { sLbl.textContent = label; sLbl.className = `text-[11px] font-bold ${textCol}`; }
       if (pill) {
         pill.textContent = label;
-        pill.className = `px-2 py-0.5 rounded-full font-bold text-[10px] ${mode === 'error' ? 'bg-rose-100 text-rose-700' : (mode === 'cloud' ? 'bg-sky-100 text-sky-700' : 'bg-emerald-100 text-emerald-700')}`;
+        pill.className = `px-2 py-0.5 rounded-full font-bold text-[10px] ${mode === 'error' ? 'bg-rose-100 text-rose-700' : (mode === 'cloud' ? 'bg-emerald-100 text-emerald-700' : (mode === 'offline' ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700'))}`;
       }
     }
 
     function openSyncModal() {
       document.getElementById('sync-store-code').value = safeStorageGet(STORE_CODE_KEY, 'OKY-GYPSUM-01');
-      document.getElementById('sync-custom-fb').value = safeStorageGet(CUSTOM_FB_KEY, '');
+      document.getElementById('sync-custom-fb').value = safeStorageGet(CUSTOM_FB_KEY, JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2));
       openModal('sync-modal');
     }
 
@@ -5825,87 +5805,82 @@
       showToast('Pengaturan sinkronisasi disimpan.', 'success');
     }
 
+    let firestoreUnsubscribe = null;
+    let firestoreWriteQueue = Promise.resolve();
+    let lastCloudSnapshotAt = 0;
+    let firebaseAuthReady = null;
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCvuNdtL_4ibdLGm8-rSTDpyyUu5pR_KBw",
+      authDomain: "okygypsum-565.firebaseapp.com",
+      projectId: "okygypsum-565",
+      storageBucket: "okygypsum-565.firebasestorage.app",
+      messagingSenderId: "828834944016",
+      appId: "1:828834944016:web:9b0c6b7dd8cfa46d1c6695",
+      measurementId: "G-H49892EL0C"
+    };
     function initSync() {
       if (typeof BroadcastChannel !== 'undefined') {
-        if (syncChannel) try { syncChannel.close(); } catch (e) {}
-        const code = safeStorageGet(STORE_CODE_KEY, 'OKY-GYPSUM-01');
-        syncChannel = new BroadcastChannel(`oky_gypsum_${code}`);
-        syncChannel.onmessage = ev => {
-          const msg = ev.data;
-          if (!msg || msg.deviceId === CURRENT_DEVICE_ID || msg.type !== 'state-update') return;
-          if (msg.state && (msg.state.updatedAt || 0) > (appState.updatedAt || 0)) {
-            isRemoteUpdating = true;
-            appState = normalizeState(msg.state);
-            safeStorageSet(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-            renderAll();
-            isRemoteUpdating = false;
-            showToast('Data disinkronkan dari tab lain.', 'info');
-          }
-        };
+        if (syncChannel) try { syncChannel.close(); } catch(e) {}
+        const code=safeStorageGet(STORE_CODE_KEY,'OKY-GYPSUM-01');
+        syncChannel=new BroadcastChannel(`oky_gypsum_${code}`);
+        syncChannel.onmessage=ev=>{const msg=ev.data;if(!msg||msg.deviceId===CURRENT_DEVICE_ID||msg.type!=='state-update')return;
+          if(msg.state&&(msg.state.updatedAt||0)>(appState.updatedAt||0)){isRemoteUpdating=true;appState=normalizeState(msg.state);safeStorageSet(LOCAL_STORAGE_KEY,JSON.stringify(appState));renderAll();isRemoteUpdating=false;showToast('Data diperbarui dari perangkat lain dalam browser yang sama.','info');}};
       }
-      setSyncStatusUI('local', 'Lokal Aktif');
-      // Jika user memasukkan konfigurasi Firebase valid, hubungkan REST Firestore ringan
-      const fbRaw = safeStorageGet(CUSTOM_FB_KEY, '').trim();
-      if (fbRaw) {
-        try {
-          const cfg = JSON.parse(fbRaw);
-          if (cfg && cfg.projectId && cfg.apiKey) {
-            firestoreDb = cfg;
-            setSyncStatusUI('cloud', 'Cloud Siap');
-            pullFromFirestoreIfActive();
-          }
-        } catch (e) {
-          setSyncStatusUI('error', 'Config Error');
-        }
-      } else {
-        firestoreDb = null;
-      }
+      const raw=safeStorageGet(CUSTOM_FB_KEY,'').trim();
+      let cfg=DEFAULT_FIREBASE_CONFIG;
+      if(raw){try{cfg={...DEFAULT_FIREBASE_CONFIG,...JSON.parse(raw)};}catch(e){setSyncStatusUI('error','Config Error');return;}}
+      if(!window.firebase||!firebase.firestore||!firebase.auth){setSyncStatusUI('error','SDK Firebase gagal dimuat');return;}
+      try {
+        const appName='oky-gypsum-'+cfg.projectId;
+        const fbApp=firebase.apps.find(a=>a.name===appName)||firebase.initializeApp(cfg,appName);
+        const auth=fbApp.auth(), db=fbApp.firestore();
+        const code=safeStorageGet(STORE_CODE_KEY,'OKY-GYPSUM-01');
+        const docRef=db.collection('oky_gypsum_stores').doc(code);
+        if(firestoreUnsubscribe){firestoreUnsubscribe();firestoreUnsubscribe=null;}
+        setSyncStatusUI(navigator.onLine?'sync':'offline',navigator.onLine?'Menghubungkan…':'Offline');
+        firebaseAuthReady=auth.signInAnonymously().then(()=>{
+          firestoreUnsubscribe=docRef.onSnapshot(snap=>{
+            if(!snap.exists){setSyncStatusUI('cloud','Online');if((appState.updatedAt||0)>0)pushToFirestoreIfActive();return;}
+            const data=snap.data()||{}, remote=data.payload;
+            const remoteTs=Number(data.updatedAt)||0;
+            if(remote&&remoteTs>(appState.updatedAt||0)&&data.deviceId!==CURRENT_DEVICE_ID){
+              try{isRemoteUpdating=true;appState=normalizeState(typeof remote==='string'?JSON.parse(remote):remote);appState.updatedAt=remoteTs;safeStorageSet(LOCAL_STORAGE_KEY,JSON.stringify(appState));renderAll();}
+              catch(err){console.error('Firestore payload invalid',err);setSyncStatusUI('error','Data Cloud Error');}
+              finally{isRemoteUpdating=false;}
+              if(Array.isArray(data.activityEvents)){const seen=safeStorageGet('oky_seen_cloud_events','');const ids=new Set(seen.split('|'));data.activityEvents.filter(x=>x&&x.deviceId!==CURRENT_DEVICE_ID&&!ids.has(x.id)).forEach(x=>{pushNotification(x.title||'Aktivitas baru',x.body||'Data diperbarui dari perangkat lain');});safeStorageSet('oky_seen_cloud_events',data.activityEvents.map(x=>x.id).slice(-80).join('|'));renderSidebarBadges();}
+            }
+            lastCloudSnapshotAt=remoteTs;setSyncStatusUI('cloud','Online');
+          },err=>{console.error('Firestore listener',err);setSyncStatusUI('error',navigator.onLine?'Gagal':'Offline');});
+          setSyncStatusUI('cloud','Online');
+          if(!lastCloudSnapshotAt)pushToFirestoreIfActive();
+        }).catch(err=>{console.error('Firebase auth',err);setSyncStatusUI('error','Auth Gagal');});
+      } catch(err){console.error(err);setSyncStatusUI('error','Firebase Gagal');}
+      window.addEventListener('online',()=>{setSyncStatusUI('sync','Sinkronisasi');pushToFirestoreIfActive();});
+      window.addEventListener('offline',()=>setSyncStatusUI('offline','Offline'));
     }
-
     async function pushToFirestoreIfActive() {
-      if (!firestoreDb || !firestoreDb.projectId || !firestoreDb.apiKey) return;
+      if(!window.firebase||!firebase.apps.length||!navigator.onLine)return;
+      const cfg=(()=>{const raw=safeStorageGet(CUSTOM_FB_KEY,'').trim();try{return raw?{...DEFAULT_FIREBASE_CONFIG,...JSON.parse(raw)}:DEFAULT_FIREBASE_CONFIG;}catch(e){return DEFAULT_FIREBASE_CONFIG;}})();
       try {
-        const code = safeStorageGet(STORE_CODE_KEY, 'OKY-GYPSUM-01');
-        const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firestoreDb.projectId)}/databases/(default)/documents/oky_gypsum_stores/${encodeURIComponent(code)}?key=${encodeURIComponent(firestoreDb.apiKey)}`;
-        const body = {
-          fields: {
-            payload: { stringValue: JSON.stringify(appState) },
-            updatedAt: { integerValue: String(appState.updatedAt || Date.now()) },
-            deviceId: { stringValue: CURRENT_DEVICE_ID }
-          }
-        };
-        const res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        if (res.ok) setSyncStatusUI('cloud', 'Tersinkron');
-        else setSyncStatusUI('error', 'Sync Gagal');
-      } catch (e) {
-        setSyncStatusUI('error', 'Offline');
-      }
+        const fbApp=firebase.apps.find(a=>a.options.projectId===cfg.projectId);if(!fbApp)return;
+        const code=safeStorageGet(STORE_CODE_KEY,'OKY-GYPSUM-01');
+        const docRef=fbApp.firestore().collection('oky_gypsum_stores').doc(code);
+        const snapshot=JSON.stringify(appState), stamp=Number(appState.updatedAt)||Date.now();
+        firestoreWriteQueue=firestoreWriteQueue.then(()=>fbApp.firestore().runTransaction(async tx=>{
+          const current=await tx.get(docRef);
+          const cloudStamp=current.exists?Number((current.data()||{}).updatedAt)||0:0;
+          if(cloudStamp>stamp) return false; // Jangan menimpa snapshot cloud yang memiliki timestamp lebih baru.
+          tx.set(docRef,{payload:snapshot,updatedAt:stamp,deviceId:CURRENT_DEVICE_ID},{merge:true});
+          return true;
+        }));
+        const accepted=await firestoreWriteQueue;
+        if(accepted===false){setSyncStatusUI('sync','Konflik — ambil data terbaru');return;}
+        setSyncStatusUI('cloud','Online');
+      } catch(err){console.error('Firestore write failed',err);setSyncStatusUI('error','Gagal');}
     }
-
-    async function pullFromFirestoreIfActive() {
-      if (!firestoreDb || !firestoreDb.projectId || !firestoreDb.apiKey) return;
-      try {
-        const code = safeStorageGet(STORE_CODE_KEY, 'OKY-GYPSUM-01');
-        const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firestoreDb.projectId)}/databases/(default)/documents/oky_gypsum_stores/${encodeURIComponent(code)}?key=${encodeURIComponent(firestoreDb.apiKey)}`;
-        const res = await fetch(url);
-        if (!res.ok) return;
-        const doc = await res.json();
-        const remotePayload = doc && doc.fields && doc.fields.payload && doc.fields.payload.stringValue;
-        const remoteTs = doc && doc.fields && doc.fields.updatedAt ? Number(doc.fields.updatedAt.integerValue) : 0;
-        if (remotePayload && remoteTs > (appState.updatedAt || 0)) {
-          isRemoteUpdating = true;
-          appState = normalizeState(JSON.parse(remotePayload));
-          safeStorageSet(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-          renderAll();
-          isRemoteUpdating = false;
-          setSyncStatusUI('cloud', 'Tersinkron');
-          showToast('Data terbaru berhasil ditarik dari Cloud!', 'success');
-        } else {
-          setSyncStatusUI('cloud', 'Tersinkron');
-        }
-      } catch (e) {
-        setSyncStatusUI('error', 'Offline');
-      }
+    async function pullFromFirestoreIfActive(){
+      // Realtime data is handled by the Firestore onSnapshot listener in initSync().
+      return firebaseAuthReady||Promise.resolve();
     }
 
     function handleInstallClick() {
@@ -6058,6 +6033,7 @@
       const savedWidth = Number(safeStorageGet(STRUK_WIDTH_KEY, '80'));
       currentStrukWidthMm = savedWidth === 58 ? 58 : 80;
       notifSoundEnabled = safeStorageGet(NOTIF_SOUND_KEY, '1') !== '0';
+      if (!safeStorageGet(STORE_CODE_KEY, '')) safeStorageSet(STORE_CODE_KEY, 'OKY-GYPSUM-01');
 
       loadState();
       const posDateEl = document.getElementById('pos-date');
