@@ -89,7 +89,25 @@
       size: A4 portrait;
       margin: 10mm;
     }
-  </style>
+  
+    /* OKY Gypsum responsive refinements */
+    html, body { max-width:100%; overflow-x:hidden; }
+    #main-content, main, .main-content { min-width:0; }
+    @media (max-width:639px) {
+      #rep-sub-sales > .bg-white:first-child { padding:.75rem; }
+      #rep-sub-sales #rep-period, #rep-sub-sales #rep-search { width:100%; min-height:42px; }
+      #rep-range-controls { width:100%; }
+      #rep-range-controls input { flex:1 1 125px; }
+      #rep-sub-sales .overflow-x-auto, #rep-sub-accounting .overflow-x-auto { max-width:100%; }
+      button, select, input, textarea { touch-action:manipulation; }
+      input, select, textarea { font-size:16px !important; }
+      #sidebar { width:min(82vw,288px); }
+    }
+    @media (max-width:359px) {
+      #rep-range-controls { gap:.35rem; }
+      #rep-range-controls input { flex-basis:110px; padding-left:.35rem; padding-right:.35rem; }
+    }
+</style>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen antialiased">
 
@@ -331,10 +349,10 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Alokasi Pemasukan: 40% Untung &bull; 60% Dana Modal</h3>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Alokasi Dana 40:60</h3>
                 <span id="alloc-status-pill" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Untung Terkunci Utuh</span>
               </div>
-              <p class="text-[11px] text-slate-500 mt-0.5">Setiap uang masuk (Tunai, QRIS/Transfer, DP Tempo &amp; Pelunasan) otomatis dibagi <strong>40% untung bersih</strong> dan <strong>60% modal</strong> untuk pengeluaran semen, minyak, tali rafia, dll.</p>
+              
             </div>
             <div class="inline-flex h-9 rounded-xl bg-slate-100 p-1 text-xs font-bold self-start sm:self-auto shrink-0">
               <button type="button" id="alloc-filter-all" onclick="setAllocPeriod('all')" class="alloc-period-btn px-3 rounded-lg bg-white text-slate-900 shadow-2xs transition-all">Total</button>
@@ -837,11 +855,20 @@
         <div id="rep-sub-sales" class="space-y-4">
           <div class="bg-white rounded-2xl p-4 border border-slate-200/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
-              <select id="rep-period" onchange="renderSalesReport()" class="h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold">
-                <option value="all">Semua Periode</option>
-                <option value="month">Bulan Ini</option>
-                <option value="today">Hari Ini</option>
+              <select id="rep-period" onchange="updateReportPeriodControls()" class="h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold min-w-0">
+                <option value="today">Hari Ini</option><option value="yesterday">Kemarin</option>
+                <option value="week">Minggu Ini</option><option value="month">Bulan Ini</option>
+                <option value="prev-month">Bulan Sebelumnya</option><option value="pick-month">Pilih Bulan</option>
+                <option value="range">Rentang Tanggal</option><option value="all">Semua Periode</option>
               </select>
+              <input type="month" id="rep-month" class="hidden h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold" aria-label="Pilih bulan laporan" onchange="renderSalesReport()">
+              <div id="rep-range-controls" class="hidden flex flex-wrap items-center gap-2">
+                <input type="date" id="rep-start-date" class="h-10 min-w-0 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" aria-label="Tanggal mulai" onchange="renderSalesReport()">
+                <span class="text-xs text-slate-400">s/d</span>
+                <input type="date" id="rep-end-date" class="h-10 min-w-0 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs" aria-label="Tanggal akhir" onchange="renderSalesReport()">
+              </div>
+              <span id="rep-period-label" class="text-[11px] font-semibold text-slate-500 basis-full sm:basis-auto">Laporan Periode: Hari Ini</span>
+              <button type="button" onclick="resetReportPeriod()" class="h-9 px-3 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Reset</button>
               <input type="search" id="rep-search" oninput="renderSalesReport()" placeholder="Cari faktur / pelanggan..." class="h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-slate-900">
             </div>
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
@@ -3981,16 +4008,48 @@
     }
 
     // ==================== LAPORAN PENJUALAN & EDIT/HAPUS SALE ====================
+    function updateReportPeriodControls() {
+      const period = document.getElementById('rep-period')?.value || 'today';
+      const monthEl = document.getElementById('rep-month');
+      const rangeEl = document.getElementById('rep-range-controls');
+      if (monthEl) monthEl.classList.toggle('hidden', period !== 'pick-month');
+      if (rangeEl) rangeEl.classList.toggle('hidden', period !== 'range');
+      renderSalesReport();
+    }
+
+    function resetReportPeriod() {
+      const period = document.getElementById('rep-period');
+      if (period) period.value = 'today';
+      ['rep-month','rep-start-date','rep-end-date'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      updateReportPeriodControls();
+    }
+
     function getFilteredSalesForReport() {
-      const period = document.getElementById('rep-period')?.value || 'all';
+      const period = document.getElementById('rep-period')?.value || 'today';
       const q = (document.getElementById('rep-search')?.value || '').trim().toLowerCase();
+      const today = todayISO();
+      const base = new Date(`${today}T12:00:00`);
+      const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      let from = '', to = '', label = 'Semua Periode';
+      if (period === 'today') { from = to = today; label = `Hari Ini (${formatDateID(today)})`; }
+      else if (period === 'yesterday') { const d=new Date(base); d.setDate(d.getDate()-1); from=to=iso(d); label=`Kemarin (${formatDateID(from)})`; }
+      else if (period === 'week') { const d=new Date(base); d.setDate(d.getDate()-((d.getDay()+6)%7)); from=iso(d); to=today; label=`Minggu Ini (${formatDateID(from)} – ${formatDateID(to)})`; }
+      else if (period === 'month') { from=`${today.slice(0,7)}-01`; to=today; label=`Bulan Ini (${formatMonthID(today.slice(0,7))})`; }
+      else if (period === 'prev-month') { const d=new Date(base.getFullYear(),base.getMonth()-1,1); from=iso(d); to=iso(new Date(base.getFullYear(),base.getMonth(),0)); label=`Bulan Sebelumnya (${formatMonthID(from.slice(0,7))})`; }
+      else if (period === 'pick-month') { const m=document.getElementById('rep-month')?.value || today.slice(0,7); const [y,mo]=m.split('-').map(Number); from=`${m}-01`; to=iso(new Date(y,mo,0)); label=`Bulan ${formatMonthID(m)}`; }
+      else if (period === 'range') { from=document.getElementById('rep-start-date')?.value||''; to=document.getElementById('rep-end-date')?.value||''; label=from&&to?`${formatDateID(from)} – ${formatDateID(to)}`:'Rentang Tanggal (lengkapi tanggal mulai & akhir)'; }
+      const valid = !from || !to || from <= to;
       const sales = (appState.sales || []).filter(s => {
-        const matchP = matchesPeriod(s.date, period);
-        const matchQ = !q || s.id.toLowerCase().includes(q) || (s.customer || '').toLowerCase().includes(q);
+        const date=String(s.date||'').slice(0,10);
+        const matchP=period==='all' || (valid && (!from||date>=from) && (!to||date<=to));
+        const matchQ=!q || String(s.id||'').toLowerCase().includes(q) || String(s.customer||'').toLowerCase().includes(q);
         return matchP && matchQ;
       });
-      const label = period === 'today' ? `Hari Ini (${formatDateID(todayISO())})` : (period === 'month' ? `Bulan Ini (${formatMonthID(todayISO().slice(0, 7))})` : 'Semua Periode');
-      return { periodKey: period, label, sales };
+      const labelEl=document.getElementById('rep-period-label');
+      if(labelEl) labelEl.textContent=`Laporan Periode: ${label}`;
+      return { periodKey:period, label, sales, from, to };
     }
 
     function renderSalesReport() {
