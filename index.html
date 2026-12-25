@@ -107,6 +107,20 @@
       #rep-range-controls { gap:.35rem; }
       #rep-range-controls input { flex-basis:110px; padding-left:.35rem; padding-right:.35rem; }
     }
+
+    /* Desktop sidebar stays pinned while the content page scrolls */
+    @media (min-width: 1024px) {
+      #sidebar {
+        position: sticky !important;
+        top: 0 !important;
+        align-self: flex-start !important;
+        height: 100vh !important;
+        min-height: 100vh !important;
+        flex: 0 0 16rem !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+    }
 </style>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen antialiased">
